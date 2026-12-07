@@ -1,0 +1,56 @@
+DUELO DE CRAQUES - COMO COLOCAR NO AR DE GRAÇA COM SUPABASE
+============================================================
+
+Arquivos desta pasta
+- index.html           o jogo
+- europa.json          dados dos 17 clubes (transfermarkt-datasets, CC0, até jul/2026)
+- supabase-config.js   você cola aqui a URL e a chave do Supabase (passo 4)
+- schema.sql           cria as tabelas, as regras e o tempo real (passo 3)
+
+PARTE 1 - Supabase (guarda as salas)
+1. Entre em https://supabase.com, crie uma conta e clique em "New project".
+   Escolha um nome, uma senha de banco (guarde) e a região
+   (ex.: South America / São Paulo).
+2. No projeto, vá em Authentication > Sign In / Providers (ou
+   "Providers") e ative "Allow anonymous sign-ins". Salve.
+3. Vá em SQL Editor > New query, cole TODO o conteúdo de schema.sql
+   e clique em Run. Deve aparecer "Success". Rode só uma vez.
+4. Vá em Project Settings > API (ou o botão "Connect" no topo).
+   Copie:
+   - Project URL
+   - a chave "anon" / "publishable"
+   e cole no arquivo supabase-config.js, no lugar dos "COLE_AQUI".
+   (Não use a chave "service_role": ela é secreta.)
+
+PARTE 2 - Colocar o site no ar (escolha UMA opção)
+Opção A - Netlify (a mais fácil): entre em https://app.netlify.com/drop
+  e arraste esta pasta inteira para a página. Você recebe um link.
+Opção B - Cloudflare Pages: Workers e Pages > Create > Pages >
+  Upload assets > envie a pasta.
+Opção C - GitHub Pages: crie um repositório, envie os arquivos e ative
+  Pages nas configurações do repositório.
+
+PARTE 3 - Jogar
+1. Abra o link do site, digite seu apelido e crie a sala.
+2. Copie o link de convite do lobby e mande para os amigos.
+   Eles só abrem o link e digitam o apelido. Não precisam de conta.
+
+SE DER ERRO
+- "Falta preencher supabase-config.js": cole a URL e a chave (passo 4).
+- "Anonymous sign-ins are disabled": ative o passo 2.
+- "relation ... does not exist" ou "permission denied": o schema.sql
+  (passo 3) não foi executado, ou deu erro. Rode de novo num SQL novo.
+- A tela não atualiza quando outro jogador entra: o último comando do
+  schema.sql (tempo real) pode ter falhado. Em Database > Replication,
+  ligue as tabelas rooms e picks. O jogo também atualiza sozinho a
+  cada poucos segundos.
+
+OBSERVAÇÕES
+- As regras deixam qualquer pessoa com o link entrar nas salas. Para um
+  jogo entre amigos isso basta. Não coloque dados pessoais no jogo.
+- Projetos gratuitos do Supabase podem ser pausados depois de um tempo
+  sem uso. Se o jogo parar de conectar, abra o painel do Supabase e
+  reative o projeto. Os limites do plano gratuito podem mudar; confira
+  na página de preços.
+- Dados dos jogadores: projeto transfermarkt-datasets (licença CC0),
+  atualizado até julho de 2026.
