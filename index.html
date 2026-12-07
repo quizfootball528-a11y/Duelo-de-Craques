@@ -175,8 +175,7 @@ const lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 const S={db:null,uid:null,name:lsGet('dc_name'),code:null,room:null,picks:[],unsubRoom:null,unsubPicks:null,
   err:'',info:'',sel:null,draft:'',league:'europa',busy:false,importText:'',loadTimer:null,advanced:{}};
 
-let EURO=null; /* europa_corrigido.json: banco de dados europeu */
-let EURO_ERROR='';
+let EURO=null; /* europa.json: dados reais (transfermarkt-datasets, CC0) */
 let audioCtx=null,lastAnnouncedRound=null;
 function soundEnabled(){return lsGet('dc_sound')!=='off'}
 function toggleSound(){lsSet('dc_sound',soundEnabled()?'off':'on');render()}
@@ -186,18 +185,9 @@ function dataset(){
   if(S.room&&S.room.real==='europa'&&EURO)return EURO;
   return DEMO;
 }
-function normalizePosition(pos){
-  const p=String(pos||'').toUpperCase().trim();
-  if(['GK','GOL','GOLEIRO'].includes(p))return 'GK';
-  if(['CB','ZAG','LCB','RCB','LB','RB','LWB','RWB','DF','DEF'].includes(p))return 'ZAG';
-  if(['CM','DM','AM','CDM','CAM','RM','LM','MF','MID','MEI','VOL'].includes(p))return 'MEI';
-  if(['ST','CF','SS','RW','LW','RF','LF','ATA','FW','FWD'].includes(p))return 'ATA';
-  return p;
-}
 function teamPlayers(team){
   const d=dataset()[S.room.league]||{};const t=S.room.theme?themeOf(S.room.theme):null;
-  return (d[team]||[]).map(p=>({...p,pos:normalizePosition(p.pos)}))
-    .filter(p=>!t||(p[t.stat]!==undefined&&p[t.stat]!==null));
+  return (d[team]||[]).filter(p=>!t||(p[t.stat]!==undefined&&p[t.stat]!==null));
 }
 function editDistance(a,b){const row=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){let prev=row[0];row[0]=i;for(let j=1;j<=b.length;j++){const cur=row[j];row[j]=Math.min(row[j]+1,row[j-1]+1,prev+(a[i-1]===b[j-1]?0:1));prev=cur;}}return row[b.length];}
 function nameSimilarity(a,b){if(a===b)return 1;if(!a||!b)return 0;const d=editDistance(a,b);return 1-d/Math.max(a.length,b.length);}
@@ -291,13 +281,7 @@ function supabaseAdapter(sb){
   };
 }
 async function init(){
-  try{
-    const r=await fetch('./europa_corrigido.json',{cache:'no-store'});
-    if(!r.ok)throw new Error('HTTP '+r.status);
-    const j=await r.json();
-    if(!j||!j.europa||typeof j.europa!=='object')throw new Error('estrutura do JSON inválida');
-    EURO=j;
-  }catch(e){EURO_ERROR='Não foi possível carregar europa_corrigido.json ('+(e.message||'erro')+'). Coloque esse arquivo na mesma pasta do index.html e abra o jogo por um servidor.';}
+  try{const r=await fetch('europa.json');if(r.ok)EURO=await r.json()}catch(e){}
   try{
     const cfg=window.SUPABASE_CONFIG;
     if(!cfg||String(cfg.url).includes('COLE_AQUI')||String(cfg.anonKey).includes('COLE_AQUI'))throw new Error('config');
@@ -350,7 +334,6 @@ async function enterRoom(code,silent){
 }
 async function createRoom(){
   if(!S.name){S.err='Digite seu apelido.';return render()}
-  if(S.league==='europa'&&!S.importText.trim()&&!EURO){S.err=EURO_ERROR||'O banco europa_corrigido.json não foi carregado.';return render()}
   let ds='';
   if(S.importText.trim()){
     try{
@@ -436,7 +419,7 @@ function viewHome(){
     <label class="label" for="league">Liga</label>
     <select id="league">${Object.entries(LEAGUES).map(([k,v])=>`<option value="${k}" ${S.league===k?'selected':''}>${v}</option>`).join('')}</select>
     <details><summary>Importar dados reais (JSON)</summary>
-      <p class="small muted" style="margin:8px 0">Sem importar outro banco, o jogo usa europa_corrigido.json na liga Europa. Brasil e seleções usam times e jogadores <b>fictícios de demonstração</b>. Formato: {"europa":{"Time":[{"name":"…","pos":"GK|ZAG|MEI|ATA","altura":190,"gols":0,"assist":0,"verm":0,"amar":0,"valor":10,"pique":32,"transf":8}]}}</p>
+      <p class="small muted" style="margin:8px 0">Sem isso, o jogo usa times e jogadores <b>fictícios de demonstração</b>. Formato: {"europa":{"Time":[{"name":"…","pos":"GK|ZAG|MEI|ATA","altura":190,"gols":0,"assist":0,"verm":0,"amar":0,"valor":10,"pique":32,"transf":8}]}}</p>
       <textarea id="imp" placeholder='{"europa":{...}}'>${esc(S.importText)}</textarea>
     </details>
     <button class="primary" data-act="create" ${ok?'':'disabled'}>Criar sala</button>
@@ -446,13 +429,13 @@ function viewHome(){
     <input id="joincode" maxlength="5" placeholder="CÓDIGO" style="text-transform:uppercase;letter-spacing:.2em;text-align:center">
     <button data-act="join" ${ok?'':'disabled'}>Entrar</button>
   </div>
-  <p class="small muted">Europa usa o banco europa_corrigido.json. Os desafios disponíveis são apenas os que possuem estatísticas no banco. Brasil e seleções usam times fictícios de demonstração.</p>${EURO_ERROR?`<p class="err">${esc(EURO_ERROR)}</p>`:''}`;
+  <p class="small muted">Europa usa dados reais do Transfermarkt via transfermarkt-datasets (CC0), até jul/2026. Brasil e seleções ainda usam times fictícios de demonstração.</p>`;
 }
 function viewLobby(){
   const r=S.room,pl=activePlayers(r),host=hostOf(r)===S.uid;
   return `
   <div><p class="label">Código da sala</p><div class="code">${esc(r.code)}</div><p class="muted small">${esc(LEAGUES[r.league])}${r.datasetJson?' · dados importados':(r.real==='europa'?' · dados do Transfermarkt (transfermarkt-datasets, CC0), até jul/2026':' · dados fictícios de demonstração')}</p>
-  ${r.real==='europa'&&!EURO?`<p class="err">${esc(EURO_ERROR||'Os dados reais não carregaram neste aparelho. Confira europa_corrigido.json na mesma pasta do index.html.')}</p>`:''}</div>
+  ${r.real==='europa'&&!EURO?'<p class="err">Os dados reais não carregaram neste aparelho. Recarregue a página.</p>':''}</div>
   ${S.err?`<p class="err">${esc(S.err)}</p>`:''}
   <div class="card"><h3>Jogadores (${pl.length})</h3>
     <ul class="list">${pl.map(([id,p])=>`<li><span>${esc(p.name)}</span>${id===hostOf(r)?'<span class="chip">anfitrião</span>':''}</li>`).join('')}</ul>
