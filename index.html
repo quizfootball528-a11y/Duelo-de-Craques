@@ -41,6 +41,24 @@ button:disabled{opacity:.45;cursor:default}
 .chip{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:99px;background:var(--surface-2);border:1px solid var(--line);font-size:.8rem;font-weight:600}
 .chip.ok{border-color:var(--good);color:var(--good)}
 .chip.theme{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+/* Tema em destaque: identidade de transmissão esportiva */
+.theme-stage{position:relative;overflow:hidden;padding:clamp(18px,3vw,30px);border:1px solid #ff9b68;border-radius:20px;background:radial-gradient(ellipse at 90% 0%,#ff7a3d35,transparent 48%),linear-gradient(120deg,#24394c,#142434 65%,#101b27);box-shadow:0 14px 38px #0005,inset 0 1px #ffffff18;display:flex;align-items:center;justify-content:space-between;gap:18px;isolation:isolate}
+.theme-stage:before{content:"";position:absolute;z-index:-1;width:220px;height:220px;border:1px solid #ff9b6844;border-radius:50%;right:-45px;top:-100px;box-shadow:0 0 0 22px #ff9b6810,0 0 0 48px #ff9b6809}
+.theme-kicker{font-size:.72rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#ffb18b}
+.theme-title{font-family:var(--display);font-size:clamp(1.8rem,4.5vw,3.2rem);font-weight:800;line-height:1.02;letter-spacing:-.035em;margin-top:5px}
+.theme-rule{color:#d1dce5;font-size:.9rem;margin-top:8px;max-width:560px}
+.theme-symbol{font-size:clamp(2.8rem,7vw,5rem);filter:drop-shadow(0 8px 12px #0007);animation:themeFloat 3.2s ease-in-out infinite;flex:none}
+.theme-stage.enter{animation:themeEnter .65s cubic-bezier(.2,.8,.2,1) both}
+.sound-toggle{font-size:.78rem;padding:7px 10px;border-radius:99px}
+@keyframes themeEnter{0%{opacity:0;transform:translateY(12px) scale(.985);filter:brightness(1.5)}100%{opacity:1;transform:none;filter:none}}
+@keyframes themeFloat{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-6px) rotate(3deg)}}
+@keyframes slotPop{0%{transform:scale(.92);opacity:.65}70%{transform:scale(1.035)}100%{transform:scale(1);opacity:1}}
+.slot.full{animation:slotPop .35s ease-out both}
+button:not(:disabled){transition:transform .15s ease,filter .15s ease,box-shadow .15s ease}
+button:not(:disabled):active{transform:scale(.97)}
+button.primary:not(:disabled):hover{filter:brightness(1.08);box-shadow:0 5px 18px #ff7a3d35}
+@media(max-width:520px){.theme-stage{align-items:flex-start}.theme-symbol{font-size:2.7rem}}
+@media(prefers-reduced-motion:reduce){.theme-stage.enter,.theme-symbol,.slot.full{animation:none!important}button{transition:none!important}}
 .team{font-family:var(--display);font-weight:800;font-size:clamp(2.2rem,4vw,3.2rem);line-height:1.05}
 .team-hero{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
 .club-crest{width:76px;height:76px;object-fit:contain;filter:drop-shadow(0 5px 10px #0007)}
@@ -158,6 +176,10 @@ const S={db:null,uid:null,name:lsGet('dc_name'),code:null,room:null,picks:[],uns
   err:'',info:'',sel:null,draft:'',league:'europa',busy:false,importText:'',loadTimer:null,advanced:{}};
 
 let EURO=null; /* europa.json: dados reais (transfermarkt-datasets, CC0) */
+let audioCtx=null,lastAnnouncedRound=null;
+function soundEnabled(){return lsGet('dc_sound')!=='off'}
+function toggleSound(){lsSet('dc_sound',soundEnabled()?'off':'on');render()}
+function playFx(kind='tap'){if(!soundEnabled())return;try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;audioCtx=audioCtx||new AC();if(audioCtx.state==='suspended')audioCtx.resume();const now=audioCtx.currentTime;const notes=kind==='round'?[523,659,784]:kind==='success'?[660,880]:kind==='error'?[220,165]:[440];notes.forEach((hz,i)=>{const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=kind==='round'?'triangle':'sine';o.frequency.setValueAtTime(hz,now+i*.105);g.gain.setValueAtTime(.0001,now+i*.105);g.gain.exponentialRampToValueAtTime(.075,now+i*.105+.018);g.gain.exponentialRampToValueAtTime(.0001,now+i*.105+.16);o.connect(g);g.connect(audioCtx.destination);o.start(now+i*.105);o.stop(now+i*.105+.18)})}catch(e){}}
 function dataset(){
   if(S.room&&S.room.datasetJson){try{return JSON.parse(S.room.datasetJson)}catch(e){}}
   if(S.room&&S.room.real==='europa'&&EURO)return EURO;
@@ -172,10 +194,17 @@ function nameSimilarity(a,b){if(a===b)return 1;if(!a||!b)return 0;const d=editDi
 function findPlayer(team,text){
   const ps=teamPlayers(team),q=norm(text);if(!q)return null;
   const full=ps.filter(p=>norm(p.name)===q);if(full.length===1)return full[0];if(full.length>1)return null;
-  const tok=ps.filter(p=>norm(p.name).split(' ').includes(q)&&q.length>=3);if(tok.length===1)return tok[0];
-  const part=ps.filter(p=>q.length>=4&&norm(p.name).includes(q));if(part.length===1)return part[0];
-  if(q.length<5)return null;
-  const ranked=ps.map(p=>({p,score:nameSimilarity(q,norm(p.name))})).sort((a,b)=>b.score-a.score);
+  const tokens=q.split(' ').filter(Boolean);
+  const exactToken=ps.filter(p=>tokens.some(t=>t.length>=3&&norm(p.name).split(' ').includes(t)));
+  if(exactToken.length===1)return exactToken[0];
+  const partial=ps.filter(p=>tokens.some(t=>t.length>=4&&norm(p.name).split(' ').some(n=>n.includes(t)||t.includes(n))));
+  if(partial.length===1)return partial[0];
+  // Compare each typed word against each part of the player's name (e.g. "mbeuno" -> "Mbeumo").
+  const ranked=ps.map(p=>{
+    const nameTokens=norm(p.name).split(' ');
+    const scores=tokens.map(t=>Math.max(...nameTokens.map(n=>nameSimilarity(t,n))));
+    return {p,score:scores.length?Math.max(...scores):0};
+  }).sort((a,b)=>b.score-a.score);
   const best=ranked[0],second=ranked[1];
   return best&&best.score>=0.78&&(!second||best.score-second.score>=0.07)?best.p:null;
 }
@@ -371,7 +400,7 @@ async function sendPick(){
 }
 
 /* ---------- Telas ---------- */
-function themeChip(){const t=themeOf(S.room.theme);return `<span class="chip theme">${esc(t.label)}</span>`}
+function themeChip(){const t=themeOf(S.room.theme);const direction=t.dir===1?'Vence quem somar MAIS':'Vence quem somar MENOS';const symbol=({'gols':'⚽','assist':'🎯','verm':'🟥','amar':'🟨','valorMais':'💎','valorMenos':'💰','alto':'📏','baixo':'📐','pique':'⚡','transf':'💶'})[t.id]||'🏆';return `<section class="theme-stage enter" aria-label="Tema da rodada: ${esc(t.label)}"><div><div class="theme-kicker">★ DESAFIO DA RODADA ★</div><div class="theme-title">${esc(t.label)}</div><p class="theme-rule">${direction} neste critério. Monte seu time e escolha com estratégia.</p></div><div class="theme-symbol" aria-hidden="true">${symbol}</div></section>`}
 function viewHome(){
   const ok=S.db&&S.uid;
   return `
@@ -453,7 +482,8 @@ function viewGame(){
   const past=[];
   for(let i=0;i<rd;i++){past.push(`<li><span class="club-name">${crestHtml(r.teams[i],true)}${i+1}. ${esc(r.teams[i])}</span><span class="small muted">${st.valid.filter(v=>v.round===i).length} escolhas</span></li>`)}
   return `
-  <div class="row between"><span class="chip">Sala ${esc(r.code)}</span>${themeChip()}<span class="chip">Rodada ${rd+1}/6</span></div>
+  <div class="row between"><span class="chip">Sala ${esc(r.code)}</span><span class="chip">Rodada ${rd+1}/6</span><button class="sound-toggle" data-act="sound" aria-pressed="${soundEnabled()}">${soundEnabled()?'🔊 Sons ligados':'🔇 Sons desligados'}</button></div>
+  ${themeChip()}
   <div><p class="label">Time sorteado</p><div class="team-hero">${crestHtml(team)}<div class="team">${esc(team)}</div></div>
   <p class="small muted">${esc(LEAGUES[r.league])} · ${st.used.size} jogadores já usados</p></div>
   ${pitchHtml(mine,t,!myValid&&!complete)}
@@ -478,6 +508,7 @@ function viewFinished(){
 
 function render(){
   const ae=document.activeElement,id=ae&&ae.id,pos=ae&&ae.selectionStart;
+  if(S.room&&S.room.status==='playing'&&S.room.round!==lastAnnouncedRound){if(lastAnnouncedRound!==null)playFx('round');lastAnnouncedRound=S.room.round;}
   if(!S.room||!S.code)$app.innerHTML=viewHome();
   else if(S.room.status==='lobby')$app.innerHTML=viewLobby();
   else if(S.room.status==='playing')$app.innerHTML=viewGame();
@@ -494,7 +525,8 @@ $app.addEventListener('input',e=>{
 $app.addEventListener('change',e=>{if(e.target.id==='league'){S.league=e.target.value}});
 $app.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='guess'){e.preventDefault();sendPick()}});
 $app.addEventListener('click',async e=>{
-  const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
+  const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;if(a==='sound'){toggleSound();return;}
+  if(['slot','send','start','skip','create','join'].includes(a))playFx(a==='send'?'success':a==='start'?'round':'tap');
   if(a==='create')createRoom();
   else if(a==='join'){
     if(!S.name){S.err='Digite seu apelido.';return render()}
@@ -516,7 +548,7 @@ $app.addEventListener('click',async e=>{
   }
   else if(a==='leave'){
     const code=S.code,st=S.room&&S.room.status;
-    leaveSubs();lsSet('dc_room','');S.code=null;S.room=null;S.picks=[];S.err='';S.sel=null;S.draft='';S.invite='';S.info='';
+    leaveSubs();lsSet('dc_room','');S.code=null;S.room=null;S.picks=[];lastAnnouncedRound=null;S.err='';S.sel=null;S.draft='';S.invite='';S.info='';
     try{location.hash=''}catch(err){}
     render();
     if(code&&st&&st!=='finished'){try{await S.db.doc('rooms/'+code).update({left:{[S.uid]:true}})}catch(e){}}
