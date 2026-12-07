@@ -18,9 +18,9 @@ html,body{margin:0}
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--chalk);font-family:var(--body);font-size:15px;line-height:1.45;
   padding-block:20px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-#app{max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:16px;min-width:0}
+#app{max-width:920px;margin:0 auto;display:flex;flex-direction:column;gap:16px;min-width:0}
 h1,h2,h3{font-family:var(--display);margin:0;line-height:1.05;text-wrap:balance}
-h1{font-size:2.3rem;font-weight:800;letter-spacing:-.02em}
+h1{font-size:clamp(2.5rem,5vw,4rem);font-weight:800;letter-spacing:-.02em}
 h2{font-size:1.5rem;font-weight:800}
 h3{font-size:1.05rem;font-weight:600}
 p{margin:0}
@@ -41,7 +41,12 @@ button:disabled{opacity:.45;cursor:default}
 .chip{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:99px;background:var(--surface-2);border:1px solid var(--line);font-size:.8rem;font-weight:600}
 .chip.ok{border-color:var(--good);color:var(--good)}
 .chip.theme{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
-.team{font-family:var(--display);font-weight:800;font-size:2rem;line-height:1.05}
+.team{font-family:var(--display);font-weight:800;font-size:clamp(2.2rem,4vw,3.2rem);line-height:1.05}
+.team-hero{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.club-crest{width:76px;height:76px;object-fit:contain;filter:drop-shadow(0 5px 10px #0007)}
+.club-crest.small{width:34px;height:34px}
+.club-name{display:flex;align-items:center;gap:10px;min-width:0}
+@media(min-width:700px){.card{padding:22px;border-radius:18px}#app{gap:20px}.pitch{padding:24px 16px;gap:18px}.slot{width:clamp(110px,15vw,150px);min-height:88px;font-size:.9rem}.line{gap:18px}}
 .pitch{border-radius:14px;padding:14px 8px;display:flex;flex-direction:column;gap:10px;border:2px solid #e8f3ea55;
   background:repeating-linear-gradient(180deg,var(--pitch-a) 0 44px,var(--pitch-b) 44px 88px);position:relative}
 .pitch::before{content:"";position:absolute;left:8px;right:8px;top:50%;height:2px;background:#e8f3ea55}
@@ -114,6 +119,30 @@ function buildDemo(){
 }
 const DEMO=buildDemo();
 
+/* ---------- Escudos dos clubes ---------- */
+const ESCUDOS_CLUBES={
+  "Real Madrid":"https://upload.wikimedia.org/wikipedia/en/5/56/Real_Madrid_CF.svg",
+  "Barcelona":"https://upload.wikimedia.org/wikipedia/en/4/47/FC_Barcelona_%28crest%29.svg",
+  "Atlético":"https://upload.wikimedia.org/wikipedia/en/f/f4/Atletico_Madrid_2017_logo.svg",
+  "Man United":"https://upload.wikimedia.org/wikipedia/en/7/7a/Manchester_United_FC_crest.svg",
+  "Man City":"https://upload.wikimedia.org/wikipedia/en/e/eb/Manchester_City_FC_badge.svg",
+  "Liverpool":"https://upload.wikimedia.org/wikipedia/en/0/0c/Liverpool_FC.svg",
+  "Arsenal":"https://upload.wikimedia.org/wikipedia/en/5/53/Arsenal_FC.svg",
+  "Chelsea":"https://upload.wikimedia.org/wikipedia/en/c/cc/Chelsea_FC.svg",
+  "Bayern":"https://upload.wikimedia.org/wikipedia/commons/1/1b/FC_Bayern_M%C3%BCnchen_logo_%282017%29.svg",
+  "Dortmund":"https://upload.wikimedia.org/wikipedia/commons/6/67/Borussia_Dortmund_logo.svg",
+  "Juventus":"https://upload.wikimedia.org/wikipedia/commons/b/bc/Juventus_FC_2017_icon_%28black%29.svg",
+  "Inter":"https://upload.wikimedia.org/wikipedia/commons/0/05/FC_Internazionale_Milano_2021.svg",
+  "Milan":"https://upload.wikimedia.org/wikipedia/commons/d/d0/Logo_of_AC_Milan.svg",
+  "PSG":"https://upload.wikimedia.org/wikipedia/en/a/a7/Paris_Saint-Germain_F.C..svg",
+  "Benfica":"https://upload.wikimedia.org/wikipedia/en/a/a2/SL_Benfica_logo.svg",
+  "Porto":"https://upload.wikimedia.org/wikipedia/en/f/f1/FC_Porto.svg",
+  "Ajax":"https://upload.wikimedia.org/wikipedia/en/7/79/Ajax_Amsterdam.svg"
+};
+const CLUB_ALIASES={'real madrid':['real madrid'],'barcelona':['barcelona','barca','barça','fc barcelona'],'atletico':['atletico madrid','atletico'],'man united':['manchester united','man united','united'],'man city':['manchester city','man city','city'],'bayern':['bayern munich','bayern munchen','fc bayern'],'dortmund':['borussia dortmund','dortmund'],'inter':['inter milan','internazionale','inter'],'milan':['ac milan','milan'],'psg':['paris saint germain','paris saint-germain','psg'],'porto':['fc porto','porto'],'ajax':['ajax amsterdam','ajax']};
+function crestUrl(team){const n=norm(team);for(const [club,url] of Object.entries(ESCUDOS_CLUBES)){const aliases=CLUB_ALIASES[norm(club)]||[norm(club)];if(aliases.includes(n)||n===norm(club)||aliases.some(a=>n.includes(a)&&a.length>5))return url;}return '';}
+function crestHtml(team,small=false){const url=crestUrl(team);return url?`<img class="club-crest ${small?'small':''}" src="${url}" alt="Escudo ${esc(team)}" loading="lazy" onerror="this.style.display='none'">`:''}
+
 /* ---------- Utilidades ---------- */
 const $app=document.getElementById('app');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -138,12 +167,17 @@ function teamPlayers(team){
   const d=dataset()[S.room.league]||{};const t=S.room.theme?themeOf(S.room.theme):null;
   return (d[team]||[]).filter(p=>!t||(p[t.stat]!==undefined&&p[t.stat]!==null));
 }
+function editDistance(a,b){const row=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){let prev=row[0];row[0]=i;for(let j=1;j<=b.length;j++){const cur=row[j];row[j]=Math.min(row[j]+1,row[j-1]+1,prev+(a[i-1]===b[j-1]?0:1));prev=cur;}}return row[b.length];}
+function nameSimilarity(a,b){if(a===b)return 1;if(!a||!b)return 0;const d=editDistance(a,b);return 1-d/Math.max(a.length,b.length);}
 function findPlayer(team,text){
   const ps=teamPlayers(team),q=norm(text);if(!q)return null;
-  const full=ps.filter(p=>norm(p.name)===q);if(full.length===1)return full[0];
+  const full=ps.filter(p=>norm(p.name)===q);if(full.length===1)return full[0];if(full.length>1)return null;
   const tok=ps.filter(p=>norm(p.name).split(' ').includes(q)&&q.length>=3);if(tok.length===1)return tok[0];
   const part=ps.filter(p=>q.length>=4&&norm(p.name).includes(q));if(part.length===1)return part[0];
-  return null;
+  if(q.length<5)return null;
+  const ranked=ps.map(p=>({p,score:nameSimilarity(q,norm(p.name))})).sort((a,b)=>b.score-a.score);
+  const best=ranked[0],second=ranked[1];
+  return best&&best.score>=0.78&&(!second||best.score-second.score>=0.07)?best.p:null;
 }
 
 /* Resolve picks: earlier timestamp wins; invalid ones are ignored. */
@@ -288,6 +322,7 @@ async function createRoom(){
   render();
 }
 async function startGame(){
+  if(activePlayers(S.room).length<2){S.err='A partida precisa de pelo menos 2 jogadores. Convide alguém antes de começar.';return render()}
   const d=dataset()[S.room.league]||{};
   const names=Object.keys(d);
   if(names.length<6){S.err='A liga tem menos de 6 times.';return render()}
@@ -381,7 +416,7 @@ function viewLobby(){
     <button data-act="copy">Copiar link</button>
     ${S.info?`<p class="small muted">${esc(S.info)}</p>`:''}
     <p class="small muted">Quem abrir o link entra direto nesta sala. Mande pelo WhatsApp ou onde preferir.</p></div>
-  ${host?`<button class="primary" data-act="start">Sortear tema e começar</button><p class="small muted">Passe o código para os amigos entrarem. Eles precisam abrir este mesmo link.</p>`
+  ${host?`<button class="primary" data-act="start" ${pl.length<2?'disabled':''}>Sortear tema e começar</button><p class="small muted">${pl.length<2?'É necessário ter pelo menos 2 jogadores para começar.':'Todos prontos! Pode iniciar a partida.'} Passe o código para os amigos entrarem.</p>`
         :`<p class="muted">Aguardando o anfitrião começar…</p>`}
   <button data-act="leave">Sair da sala</button>`;
 }
@@ -409,17 +444,17 @@ function viewGame(){
     const lost=sentAny?`<p class="err">Seu último envio não valeu (alguém escolheu antes, ou não é desse time). Mande outro.</p>`:'';
     action=`<div class="card">
       <p class="label">Posição escolhida: ${S.sel?POS_NAME[slotPos(S.sel)]:'nenhuma'}</p>
-      <input id="guess" autocomplete="off" autocapitalize="words" placeholder="Nome do jogador do ${esc(team)}" value="${esc(S.draft)}">
+      <input id="guess" autocomplete="off" autocapitalize="words" placeholder="Digite o nome do jogador do ${esc(team)}" value="${esc(S.draft)}"><p class="small muted">Pode escrever sem acentos ou com pequenos erros de digitação; nomes ambíguos exigem mais precisão.</p>
       ${lost}${S.err?`<p class="err">${esc(S.err)}</p>`:''}
       <button class="primary" data-act="send" ${S.busy||!S.sel?'disabled':''}>Enviar</button></div>`;
   }
   const left=Math.min(MAX_SKIPS,(r.spare||[]).length)-(r.skips||0);
   const skipBtn=complete?'':`<button data-act="skip" ${left>0?'':'disabled'}>Pular este time (restam ${Math.max(left,0)} de ${MAX_SKIPS} na partida)</button>`;
   const past=[];
-  for(let i=0;i<rd;i++){past.push(`<li><span>${i+1}. ${esc(r.teams[i])}</span><span class="small muted">${st.valid.filter(v=>v.round===i).length} escolhas</span></li>`)}
+  for(let i=0;i<rd;i++){past.push(`<li><span class="club-name">${crestHtml(r.teams[i],true)}${i+1}. ${esc(r.teams[i])}</span><span class="small muted">${st.valid.filter(v=>v.round===i).length} escolhas</span></li>`)}
   return `
   <div class="row between"><span class="chip">Sala ${esc(r.code)}</span>${themeChip()}<span class="chip">Rodada ${rd+1}/6</span></div>
-  <div><p class="label">Time sorteado</p><div class="team">${esc(team)}</div>
+  <div><p class="label">Time sorteado</p><div class="team-hero">${crestHtml(team)}<div class="team">${esc(team)}</div></div>
   <p class="small muted">${esc(LEAGUES[r.league])} · ${st.used.size} jogadores já usados</p></div>
   ${pitchHtml(mine,t,!myValid&&!complete)}
   ${action}
@@ -437,7 +472,7 @@ function viewFinished(){
   return `
   <div><p class="label">Fim de jogo</p><h2>${esc(rows[0]?rows[0].name:'')} venceu</h2><p class="muted small">${esc(t.label)}: ${t.dir===1?'vence quem somar mais':'vence quem somar menos'}</p></div>
   ${rows.map((x,i)=>`<div class="card ${i===0?'win':''}"><div class="row between"><h3>${i+1}. ${esc(x.name)}</h3><span class="big">${fmt(x.total,t)}</span></div>
-    <ul class="list">${SLOTS.map(s=>x.f[s]?`<li><span>${POS_NAME[slotPos(s)]}: ${esc(x.f[s].player.name)} <span class="small muted">(${esc(x.f[s].team)})</span></span><span>${fmt(x.f[s].player[t.stat],t)}</span></li>`:`<li><span class="muted">${POS_NAME[slotPos(s)]}: sem escolha</span><span>—</span></li>`).join('')}</ul></div>`).join('')}
+    <ul class="list">${SLOTS.map(s=>x.f[s]?`<li><span>${POS_NAME[slotPos(s)]}: ${esc(x.f[s].player.name)} <span class="small muted">(${crestHtml(x.f[s].team,true)}${esc(x.f[s].team)})</span></span><span>${fmt(x.f[s].player[t.stat],t)}</span></li>`:`<li><span class="muted">${POS_NAME[slotPos(s)]}: sem escolha</span><span>—</span></li>`).join('')}</ul></div>`).join('')}
   <button data-act="leave">Voltar ao início</button>`;
 }
 
