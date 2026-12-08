@@ -77,20 +77,6 @@ button.primary:not(:disabled):hover{filter:brightness(1.08);box-shadow:0 5px 18p
 .list{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}
 .list li{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 12px;background:var(--bg);border-radius:10px;border:1px solid var(--line);min-width:0}
 .list li>span{min-width:0;overflow-wrap:anywhere}
-
-.avatar-grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:7px}
-.avatar-choice{padding:8px 4px;font-size:1.45rem;line-height:1.2;border-radius:10px}
-.avatar-choice.selected{border-color:var(--accent);background:#ff7a3d22;box-shadow:inset 0 0 0 1px var(--accent)}
-.theme-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px}
-.theme-option{display:flex;align-items:center;gap:9px;padding:10px;background:var(--bg);border:1px solid var(--line);border-radius:10px}
-.theme-option input{width:auto;accent-color:var(--accent)}
-.podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;align-items:end}
-.podium-place{background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:12px 7px;text-align:center;min-width:0}
-.podium-place.first{padding-top:22px;border-color:#e7b84d;background:linear-gradient(180deg,#8b692b33,var(--surface-2))}
-.podium-medal{font-size:1.8rem}
-.podium-name{font-weight:800;overflow-wrap:anywhere}
-.kick-btn{padding:7px 9px;font-size:.78rem;color:#ff9a9a;border-color:#8d4141}
-@media(max-width:420px){.avatar-grid{grid-template-columns:repeat(6,minmax(0,1fr))}.podium{gap:5px}.podium-place{padding-left:4px;padding-right:4px;font-size:.82rem}}
 .err{color:var(--bad);font-size:.88rem}
 .win{border-color:var(--accent)!important}
 .big{font-family:var(--display);font-weight:800;font-size:1.4rem;color:var(--accent);white-space:nowrap}
@@ -123,7 +109,6 @@ const SLOT_LINES=[['ATA'],['MEI1','MEI2'],['ZAG1','ZAG2'],['GK']];
 const POS_NAME={GK:'Goleiro',ZAG:'Zagueiro',MEI:'Meia',ATA:'Atacante'};
 const slotPos=s=>s.replace(/\d/,'');
 const MAX_SKIPS=3;
-const AVATARS=['⚽','🐐','🦁','🐺','🦅','🐯','🦈','🐉','👑','🔥','💎','🚀','🧤','🎯','🦊','🐻'];
 const inviteUrl=c=>location.origin+location.pathname+'#sala-'+c;
 const hashCode=()=>{const m=(location.hash||'').match(/^#sala-([A-Za-z]{5})$/);return m?m[1].toUpperCase():''};
 /* Chave única do jogador: usa "id" quando existir (jogador listado em vários clubes). */
@@ -188,7 +173,7 @@ const lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 
 /* ---------- Estado ---------- */
 const S={db:null,uid:null,name:lsGet('dc_name'),code:null,room:null,picks:[],unsubRoom:null,unsubPicks:null,
-  err:'',info:'',sel:null,draft:'',league:'europa',busy:false,importText:'',loadTimer:null,advanced:{},avatar:lsGet('dc_avatar')||'⚽',selectedThemes:THEMES.map(t=>t.id)};
+  err:'',info:'',sel:null,draft:'',league:'europa',busy:false,importText:'',loadTimer:null,advanced:{}};
 
 let EURO=null; /* europa.json: dados reais (transfermarkt-datasets, CC0) */
 let audioCtx=null,lastAnnouncedRound=null;
@@ -200,18 +185,6 @@ function dataset(){
   if(S.room&&S.room.real==='europa'&&EURO)return EURO;
   return DEMO;
 }
-function eligibleThemes(leagueData){
-  const teams=Object.values(leagueData||{});
-  return THEMES.filter(t=>{
-    const capable=teams.filter(players=>{
-      const valid=(players||[]).filter(p=>p[t.stat]!==undefined&&p[t.stat]!==null&&Number.isFinite(Number(p[t.stat])));
-      return ['GK','ZAG','MEI','ATA'].every(pos=>valid.some(p=>p.pos===pos));
-    }).length;
-    return capable>=6;
-  }).map(t=>t.id);
-}
-function themeSymbol(id){return ({gols:'⚽',assist:'🎯',verm:'🟥',amar:'🟨',valorMais:'💎',valorMenos:'💰',alto:'📏',baixo:'📐',pique:'⚡',transf:'💶'})[id]||'🏆'}
-function avatarOf(player){return AVATARS.includes(player&&player.avatar)?player.avatar:'⚽'}
 function teamPlayers(team){
   const d=dataset()[S.room.league]||{};const t=S.room.theme?themeOf(S.room.theme):null;
   return (d[team]||[]).filter(p=>!t||(p[t.stat]!==undefined&&p[t.stat]!==null));
@@ -242,8 +215,7 @@ function resolve(){
   if(!room||!room.teams)return {valid:res,used,filled};
   for(let r=0;r<=(room.round||0)&&r<room.teams.length;r++){
     const team=room.teams[r];
-    const active=new Set(activeIds(room));
-    const ps=S.picks.filter(p=>active.has(p.uid)&&p.round===r&&(p.team===undefined||p.team===team)).sort((a,b)=>a.ts-b.ts||(a.id<b.id?-1:1));
+    const ps=S.picks.filter(p=>p.round===r&&(p.team===undefined||p.team===team)).sort((a,b)=>a.ts-b.ts||(a.id<b.id?-1:1));
     const done=new Set();
     for(const pk of ps){
       if(done.has(pk.uid))continue;
@@ -262,9 +234,9 @@ function resolve(){
   return {valid:res,used,filled};
 }
 /* Jogadores que não saíram, e anfitrião efetivo (passa para o próximo se o anfitrião sair). */
-const activeIds=r=>Object.keys(r.players||{}).filter(u=>!(r.left&&r.left[u])&&!(r.kicked&&r.kicked[u])).sort();
+const activeIds=r=>Object.keys(r.players||{}).filter(u=>!(r.left&&r.left[u]));
 const activePlayers=r=>activeIds(r).map(u=>[u,r.players[u]]);
-const hostOf=r=>((r.left&&r.left[r.hostId])||(r.kicked&&r.kicked[r.hostId]))?(activeIds(r)[0]||r.hostId):r.hostId;
+const hostOf=r=>(r.left&&r.left[r.hostId])?(activeIds(r)[0]||r.hostId):r.hostId;
 const roundComplete=(st,r)=>{
   const uids=activeIds(S.room);
   return uids.length>0&&uids.every(u=>st.valid.some(v=>v.uid===u&&v.round===r));
@@ -294,11 +266,8 @@ function supabaseAdapter(sb){
   return{
     doc:path=>{const code=path.split('/')[1];return{
       get:async()=>(await roomRow(code)).snap,
-      set:async d=>{const {error}=await sb.rpc('create_room',{p_code:code,p_data:d});if(error)throw error},
-      update:async d=>{const {error}=await sb.rpc('host_update_room',{p_code:code,p_patch:d});if(error)throw error},
-      join:async(name,avatar)=>{const {error}=await sb.rpc('join_room',{p_code:code,p_name:name,p_avatar:avatar});if(error)throw error},
-      leave:async()=>{const {error}=await sb.rpc('leave_room',{p_code:code});if(error)throw error},
-      kick:async(uid)=>{const {error}=await sb.rpc('kick_player',{p_code:code,p_target_uid:uid});if(error)throw error},
+      set:async d=>{const {error}=await sb.from('rooms').upsert({code,data:d});if(error)throw error},
+      update:async d=>{const {error}=await sb.rpc('update_room',{p_code:code,p_patch:d});if(error)throw error},
       onSnapshot:(next,err)=>watch('rooms','code=eq.'+code,()=>roomRow(code),next,err)
     }},
     collection:path=>{const code=path.split('/')[1];return{
@@ -355,14 +324,11 @@ async function enterRoom(code,silent){
     const s=await S.db.doc('rooms/'+code).get();
     if(!s.exists){if(!silent)S.err='Sala não encontrada.';lsSet('dc_room','');return}
     const r=s.data();
-    if(r.kicked&&r.kicked[S.uid]){S.err='Você foi removido desta sala pelo anfitrião.';return}
     if(!(r.players&&r.players[S.uid])){
       if(r.status!=='lobby'){S.err='Essa partida já começou.';return}
-      await S.db.doc('rooms/'+code).join(S.name,S.avatar);
-    } else if(r.left&&r.left[S.uid]) {
-      if(r.status!=='lobby'){S.err='Você já saiu desta partida.';return}
-      await S.db.doc('rooms/'+code).join(S.name,S.avatar);
+      await S.db.doc('rooms/'+code).update({players:{[S.uid]:{name:S.name}}});
     }
+    if(r.left&&r.left[S.uid])await S.db.doc('rooms/'+code).update({left:{[S.uid]:false}});
     lsSet('dc_room',code);S.err='';subscribe(code);
   }catch(e){S.err='Não foi possível entrar ('+(e.code||'erro')+').'}
 }
@@ -378,13 +344,8 @@ async function createRoom(){
   }
   const code=Array.from({length:5},()=>'ABCDEFGHJKLMNPQRSTUVWXYZ'[Math.floor(Math.random()*24)]).join('');
   try{
-    const data=ds?JSON.parse(ds):((!ds&&S.league==='europa'&&EURO)?EURO:DEMO);
-    const eligible=eligibleThemes(data[S.league]||{});
-    const chosen=S.selectedThemes.filter(id=>eligible.includes(id));
-    if(!chosen.length){S.err='Selecione pelo menos um tema com dados suficientes para esta liga.';return render()}
     await S.db.doc('rooms/'+code).set({code,hostId:S.uid,league:S.league,status:'lobby',round:0,
-      players:{[S.uid]:{name:S.name,avatar:S.avatar}},datasetJson:ds,real:(!ds&&S.league==='europa'&&EURO)?'europa':'',
-      allowedThemes:chosen,createdAt:Date.now()});
+      players:{[S.uid]:{name:S.name}},datasetJson:ds,real:(!ds&&S.league==='europa'&&EURO)?'europa':'',createdAt:Date.now()});
     lsSet('dc_room',code);S.err='';subscribe(code);
   }catch(e){S.err='Não foi possível criar a sala ('+(e.code||'erro')+').'}
   render();
@@ -395,9 +356,7 @@ async function startGame(){
   const names=Object.keys(d);
   if(names.length<6){S.err='A liga tem menos de 6 times.';return render()}
   const order=shuffle(names);
-  const allowed=Array.isArray(S.room.allowedThemes)?S.room.allowedThemes:THEMES.map(t=>t.id);
-  const pool=THEMES.filter(t=>allowed.includes(t.id));
-  if(!pool.length){S.err='A sala não tem temas válidos selecionados.';return render()}
+  const tm=dataset()._temas,pool=tm?THEMES.filter(t=>tm.includes(t.id)):THEMES;
   try{
     await S.db.doc('rooms/'+S.code).update({status:'playing',round:0,
       theme:pool[Math.floor(Math.random()*pool.length)].id,
@@ -451,8 +410,6 @@ function viewHome(){
   <div class="card">
     <label class="label" for="nick">Seu apelido</label>
     <input id="nick" maxlength="16" value="${esc(S.name)}" placeholder="Ex.: Tiago">
-    <span class="label">Escolha seu avatar</span>
-    <div class="avatar-grid">${AVATARS.map(a=>`<button type="button" class="avatar-choice ${S.avatar===a?'selected':''}" data-act="avatar" data-avatar="${a}" aria-label="Avatar ${a}" aria-pressed="${S.avatar===a}">${a}</button>`).join('')}</div>
   </div>
   ${S.invite?`<div class="card win"><h3>Convite para a sala ${esc(S.invite)}</h3>
     <p class="small muted">Digite seu apelido acima e toque em entrar.</p>
@@ -461,13 +418,6 @@ function viewHome(){
     <h3>Criar sala</h3>
     <label class="label" for="league">Liga</label>
     <select id="league">${Object.entries(LEAGUES).map(([k,v])=>`<option value="${k}" ${S.league===k?'selected':''}>${v}</option>`).join('')}</select>
-    <label class="label">Temas que poderão ser sorteados</label>
-    <div id="theme-options" class="theme-options">${THEMES.map(t=>{
-      const available=eligibleThemes((S.importText.trim()?(()=>{try{return JSON.parse(S.importText)[S.league]||{}}catch(e){return {}}})():((S.league==='europa'&&EURO)?EURO[S.league]:DEMO[S.league]))||{});
-      const ok=available.includes(t.id),checked=S.selectedThemes.includes(t.id)&&ok;
-      return `<label class="theme-option"><input type="checkbox" data-theme="${t.id}" ${checked?'checked':''} ${ok?'':'disabled'}><span>${themeSymbol(t.id)} ${esc(t.label)}</span>${ok?'':'<span class="small muted">sem dados suficientes</span>'}</label>`;
-    }).join('')}</div>
-    <p class="small muted">Só ficam disponíveis temas com dados para goleiro, zagueiro, meia e atacante em pelo menos 6 times.</p>
     <details><summary>Importar dados reais (JSON)</summary>
       <p class="small muted" style="margin:8px 0">Sem isso, o jogo usa times e jogadores <b>fictícios de demonstração</b>. Formato: {"europa":{"Time":[{"name":"…","pos":"GK|ZAG|MEI|ATA","altura":190,"gols":0,"assist":0,"verm":0,"amar":0,"valor":10,"pique":32,"transf":8}]}}</p>
       <textarea id="imp" placeholder='{"europa":{...}}'>${esc(S.importText)}</textarea>
@@ -487,9 +437,8 @@ function viewLobby(){
   <div><p class="label">Código da sala</p><div class="code">${esc(r.code)}</div><p class="muted small">${esc(LEAGUES[r.league])}${r.datasetJson?' · dados importados':(r.real==='europa'?' · dados do Transfermarkt (transfermarkt-datasets, CC0), até jul/2026':' · dados fictícios de demonstração')}</p>
   ${r.real==='europa'&&!EURO?'<p class="err">Os dados reais não carregaram neste aparelho. Recarregue a página.</p>':''}</div>
   ${S.err?`<p class="err">${esc(S.err)}</p>`:''}
-  <div class="card"><h3>Temas desta sala</h3><div class="row">${(r.allowedThemes||THEMES.map(t=>t.id)).map(id=>themeOf(id)).filter(Boolean).map(t=>`<span class="chip">${themeSymbol(t.id)} ${esc(t.label)}</span>`).join('')}</div><p class="small muted">O sorteio usará apenas os temas selecionados pelo anfitrião.</p></div>
   <div class="card"><h3>Jogadores (${pl.length})</h3>
-    <ul class="list">${pl.map(([id,p])=>`<li><span>${avatarOf(p)} ${esc(p.name)}</span><span class="row">${id===hostOf(r)?'<span class="chip">anfitrião</span>':''}${host&&id!==S.uid?`<button class="kick-btn" data-act="kick" data-uid="${esc(id)}">Expulsar</button>`:''}</span></li>`).join('')}</ul>
+    <ul class="list">${pl.map(([id,p])=>`<li><span>${esc(p.name)}</span>${id===hostOf(r)?'<span class="chip">anfitrião</span>':''}</li>`).join('')}</ul>
   </div>
   <div class="card"><label class="label" for="invite">Link de convite</label>
     <input id="invite" readonly value="${esc(inviteUrl(r.code))}">
@@ -540,7 +489,7 @@ function viewGame(){
   ${pitchHtml(mine,t,!myValid&&!complete)}
   ${action}
   ${skipBtn}
-  <div class="card"><h3>Jogadores na partida</h3><ul class="list">${players.map(([id,p])=>{const done=st.valid.some(v=>v.uid===id&&v.round===rd);return `<li><span>${avatarOf(p)} ${esc(p.name)} <span class="small muted">${done?'✓ respondeu':'… aguardando'}</span></span>${hostOf(r)===S.uid&&id!==S.uid?`<button class="kick-btn" data-act="kick" data-uid="${esc(id)}">Expulsar</button>`:''}</li>`}).join('')}</ul></div>
+  <div class="row">${players.map(([id,p])=>{const done=st.valid.some(v=>v.uid===id&&v.round===rd);return `<span class="chip ${done?'ok':''}">${esc(p.name)} ${done?'✓':'…'}</span>`}).join('')}</div>
   ${past.length?`<details><summary>Times anteriores</summary><ul class="list" style="margin-top:8px">${past.join('')}</ul></details>`:''}
   <button data-act="leave">Sair da partida</button>`;
 }
@@ -549,13 +498,10 @@ function viewFinished(){
   const rows=Object.entries(r.players||{}).filter(([id])=>!(r.left&&r.left[id])).map(([id,p])=>{
     const f=st.filled[id]||{};const vals=SLOTS.map(s=>f[s]?f[s].player[t.stat]:null);
     const total=vals.reduce((a,b)=>a+(b||0),0);return {id,name:p.name,f,total,n:vals.filter(v=>v!==null).length};
-  }).sort((a,b)=>(b.n-a.n)||(t.dir===1?b.total-a.total:a.total-b.total));
-  const medals=['🥇','🥈','🥉'];
-  const podium=rows.slice(0,3);
+  }).sort((a,b)=>t.dir===1?b.total-a.total:(a.n<6?1:0)-(b.n<6?1:0)||a.total-b.total);
   return `
   <div><p class="label">Fim de jogo</p><h2>${esc(rows[0]?rows[0].name:'')} venceu</h2><p class="muted small">${esc(t.label)}: ${t.dir===1?'vence quem somar mais':'vence quem somar menos'}</p></div>
-  <div class="card"><h3>🏆 Pódio final</h3><div class="podium">${podium.map((x,i)=>`<div class="podium-place ${i===0?'first':''}"><div class="podium-medal">${medals[i]}</div><div class="podium-name">${avatarOf(r.players[x.id])} ${esc(x.name)}</div><div class="big">${fmt(x.total,t)}</div><div class="small muted">${x.n}/6 escolhas válidas</div></div>`).join('')}</div></div>
-  ${rows.map((x,i)=>`<div class="card ${i===0?'win':''}"><div class="row between"><h3>${i+1}. ${avatarOf(r.players[x.id])} ${esc(x.name)}</h3><span class="big">${fmt(x.total,t)}</span></div>
+  ${rows.map((x,i)=>`<div class="card ${i===0?'win':''}"><div class="row between"><h3>${i+1}. ${esc(x.name)}</h3><span class="big">${fmt(x.total,t)}</span></div>
     <ul class="list">${SLOTS.map(s=>x.f[s]?`<li><span>${POS_NAME[slotPos(s)]}: ${esc(x.f[s].player.name)} <span class="small muted">(${crestHtml(x.f[s].team,true)}${esc(x.f[s].team)})</span></span><span>${fmt(x.f[s].player[t.stat],t)}</span></li>`:`<li><span class="muted">${POS_NAME[slotPos(s)]}: sem escolha</span><span>—</span></li>`).join('')}</ul></div>`).join('')}
   <button data-act="leave">Voltar ao início</button>`;
 }
@@ -576,25 +522,12 @@ $app.addEventListener('input',e=>{
   if(e.target.id==='guess'){S.draft=e.target.value}
   if(e.target.id==='imp'){S.importText=e.target.value}
 });
-$app.addEventListener('change',e=>{
-  if(e.target.id==='league'){S.league=e.target.value;const d=(S.importText.trim()?(()=>{try{return JSON.parse(S.importText)[S.league]||{}}catch(err){return {}}})():((S.league==='europa'&&EURO)?EURO[S.league]:DEMO[S.league]))||{};const valid=eligibleThemes(d);S.selectedThemes=S.selectedThemes.filter(id=>valid.includes(id));if(!S.selectedThemes.length)S.selectedThemes=valid.slice();}
-  if(e.target.matches('[data-theme]')){const id=e.target.dataset.theme;S.selectedThemes=e.target.checked?[...new Set([...S.selectedThemes,id])]:S.selectedThemes.filter(x=>x!==id);}
-  if(e.target.id==='imp'){S.importText=e.target.value;render()}
-});
+$app.addEventListener('change',e=>{if(e.target.id==='league'){S.league=e.target.value}});
 $app.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='guess'){e.preventDefault();sendPick()}});
 $app.addEventListener('click',async e=>{
   const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;if(a==='sound'){toggleSound();return;}
-  if(['slot','send','start','skip','create','join','kick'].includes(a))playFx(a==='send'?'success':a==='start'?'round':'tap');
-  if(a==='avatar'){S.avatar=b.dataset.avatar;lsSet('dc_avatar',S.avatar);render()}
-  else if(a==='kick'){
-    if(hostOf(S.room)!==S.uid){S.err='Somente o anfitrião pode expulsar jogadores.';return render()}
-    const target=b.dataset.uid,player=S.room.players[target];if(!player)return;
-    if(!confirm('Expulsar '+player.name+' da sala?'))return;
-    try{await S.db.doc('rooms/'+S.code).kick(target);S.info=player.name+' foi removido da sala.';S.err='';}
-    catch(err){S.err='Não foi possível expulsar ('+(err.message||'erro')+').'}
-    render();
-  }
-  else if(a==='create')createRoom();
+  if(['slot','send','start','skip','create','join'].includes(a))playFx(a==='send'?'success':a==='start'?'round':'tap');
+  if(a==='create')createRoom();
   else if(a==='join'){
     if(!S.name){S.err='Digite seu apelido.';return render()}
     const c=document.getElementById('joincode').value;await enterRoom(c);render();
@@ -618,7 +551,7 @@ $app.addEventListener('click',async e=>{
     leaveSubs();lsSet('dc_room','');S.code=null;S.room=null;S.picks=[];lastAnnouncedRound=null;S.err='';S.sel=null;S.draft='';S.invite='';S.info='';
     try{location.hash=''}catch(err){}
     render();
-    if(code&&st&&st!=='finished'){try{await S.db.doc('rooms/'+code).leave()}catch(e){}}
+    if(code&&st&&st!=='finished'){try{await S.db.doc('rooms/'+code).update({left:{[S.uid]:true}})}catch(e){}}
   }
 });
 window.addEventListener('hashchange',async()=>{
