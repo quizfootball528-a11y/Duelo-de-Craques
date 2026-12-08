@@ -1,3 +1,13 @@
+
+
+
+
+
+
+
+
+
+
 {
   "_temas": [
     "valorMais",
@@ -231,7 +241,7 @@
         "id": 44058,
         "name": "Wojciech Szczęsny",
         "pos": "GK",
-        "valor": 800.0,
+        "valor": 0.8,
         "altura": 195,
         "transf": 18.4
       },
@@ -664,7 +674,7 @@
         "id": 1497680,
         "name": "Marcus Bettinelli",
         "pos": "GK",
-        "valor": 300.0,
+        "valor": 0.3,
         "altura": 193
       },
       {
@@ -865,7 +875,7 @@
         "id": 706815,
         "name": "Harvey Davies",
         "pos": "GK",
-        "valor": 500.0,
+        "valor": 0.5,
         "altura": 190,
         "transf": 0.0
       },
@@ -1065,7 +1075,7 @@
         "id": 939290,
         "name": "Jayden Danns",
         "pos": "ST",
-        "valor": 800.0,
+        "valor": 0.8,
         "altura": 183,
         "transf": 0.0
       }
@@ -1287,7 +1297,7 @@
         "id": 1497703,
         "name": "Teddy Sharman-Lowe",
         "pos": "GK",
-        "valor": 500.0,
+        "valor": 0.5,
         "altura": 189
       },
       {
@@ -1493,7 +1503,7 @@
         "id": 40680,
         "name": "Sven Ulreich",
         "pos": "GK",
-        "valor": 500.0,
+        "valor": 0.5,
         "altura": 192,
         "transf": 3.5
       },
@@ -1691,7 +1701,7 @@
         "id": 76158,
         "name": "Alexander Meyer",
         "pos": "GK",
-        "valor": 500.0,
+        "valor": 0.5,
         "altura": 195,
         "transf": 0.4
       },
@@ -1699,7 +1709,7 @@
         "id": 94192,
         "name": "Patrick Drewes",
         "pos": "GK",
-        "valor": 300.0,
+        "valor": 0.3,
         "altura": 194,
         "transf": 0.2
       },
@@ -1928,7 +1938,7 @@
         "id": 70580,
         "name": "Raffaele Di Gennaro",
         "pos": "GK",
-        "valor": 300.0,
+        "valor": 0.3,
         "altura": 188,
         "transf": 0.0
       },
@@ -2114,7 +2124,7 @@
         "id": 96254,
         "name": "Pietro Terracciano",
         "pos": "GK",
-        "valor": 900.0,
+        "valor": 0.9,
         "altura": 193,
         "transf": 0.6
       },
@@ -2175,7 +2185,7 @@
         "id": 1497743,
         "name": "Valeri Vladimirov",
         "pos": "CB",
-        "valor": 800.0,
+        "valor": 0.8,
         "altura": 190
       },
       {
@@ -2329,7 +2339,7 @@
         "id": 1497751,
         "name": "Alessandro Longoni",
         "pos": "GK",
-        "valor": 300.0,
+        "valor": 0.3,
         "altura": 192
       },
       {
@@ -2399,7 +2409,7 @@
         "id": 1497753,
         "name": "David Boly",
         "pos": "RB",
-        "valor": 300.0,
+        "valor": 0.3,
         "altura": 181
       },
       {
