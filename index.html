@@ -285,7 +285,7 @@ league:'europa',busy:false,importText:'',loadTimer:null,advanced:{},selectedThem
 
 let EURO=null;
 let BRASIL=null;
-let audioCtx=null,lastAnnouncedRound=null,confettiGameId=null;
+let audioCtx=null,lastAnnouncedRound=null,confettiGameId=null,confettiFrameId=null;
 
 function soundEnabled(){return lsGet('dc_sound')!=='off'}
 
@@ -317,7 +317,15 @@ o.start(now+i*.105);o.stop(now+i*.105+.18);
 }catch(e){}
 }
 
+function stopWinnerConfetti(){
+if(confettiFrameId!==null)cancelAnimationFrame(confettiFrameId);
+confettiFrameId=null;
+const canvas=document.getElementById('winner-confetti');
+if(canvas)canvas.remove();
+}
+
 function launchWinnerConfetti(){
+stopWinnerConfetti();
 if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 let canvas=document.getElementById('winner-confetti');
 if(!canvas){canvas=document.createElement('canvas');canvas.id='winner-confetti';document.body.appendChild(canvas)}
@@ -348,10 +356,10 @@ function frame(now){
   ctx.restore();
  }
  ctx.globalAlpha=1;
- if(elapsed<duration)requestAnimationFrame(frame);
- else canvas.remove();
+ if(elapsed<duration)confettiFrameId=requestAnimationFrame(frame);
+ else {canvas.remove();confettiFrameId=null;}
 }
-requestAnimationFrame(frame);
+confettiFrameId=requestAnimationFrame(frame);
 }
 
 function dataset(){
@@ -462,6 +470,16 @@ const vals=SLOTS.map(slot=>f[slot]?f[slot].player[t.stat]:null);
 return {id,name:p.name,f,total:vals.reduce((a,b)=>a+(b||0),0),n:vals.filter(v=>v!==null).length};
 })
 .sort((a,b)=>t.dir===1?b.total-a.total:(a.n<6?1:0)-(b.n<6?1:0)||a.total-b.total);
+}
+
+function decideGameWinner(rows){
+// Só registra ponto se todos os participantes classificados completaram o time
+// e existe um único primeiro lugar. Empates não transferem ponto a ninguém.
+const complete=rows.filter(x=>x.n===6);
+if(!complete.length||complete.length!==rows.length)return null;
+const best=complete[0];
+const tied=complete.filter(x=>x.total===best.total);
+return tied.length===1?best.id:null;
 }
 
 function roomScoreRows(r){
@@ -849,7 +867,7 @@ if(!S.room||S.room.status!=='playing'||S.room.gameId!==r.gameId||S.room.round!==
 let upd;
 if(rd>=5){
 const rows=rankedGameRows(r,st);
-const winner=rows[0]&&rows[0].id;
+const winner=decideGameWinner(rows);
 const gameKey=r.gameId||('legacy-'+r.code+'-'+(r.createdAt||0));
 const gameWinners={...(r.gameWinners||{})};
 // A chave por partida torna o registro idempotente: reprocessar o fim
@@ -1215,7 +1233,9 @@ const r=S.room,t=themeOf(r.theme),st=resolve();
 const rows=rankedGameRows(r,st);
 
 const host=hostOf(r)===S.uid;
-S.isWinner=!!(rows.length&&rows[0].id===S.uid);
+const gameKey=r.gameId||('legacy-'+r.code+'-'+(r.createdAt||0));
+const winnerId=(r.gameWinners||{})[gameKey]||null;
+S.isWinner=!!winnerId&&winnerId===S.uid;
 return `
 <div class="row between">
 <span class="chip">Sala ${esc(r.code)}</span>
@@ -1224,8 +1244,8 @@ return `
 ${scoreboardHtml(r)}
 <div class="winner-heading">
 <p class="label">Fim de jogo</p>
-<h2>🏆 ${esc(rows[0]?rows[0].name:'')} venceu!</h2>
-<p class="muted small">${esc(t.label)}: ${t.dir===1?'vence quem somar mais':'vence quem somar menos'}</p>
+<h2>${winnerId?'🏆 '+esc((r.players[winnerId]||{}).name||'Jogador')+' venceu!':'🤝 Partida empatada'}</h2>
+<p class="muted small">${esc(t.label)}: ${t.dir===1?'vence quem somar mais':'vence quem somar menos'}. ${winnerId?'Vitória contabilizada no placar.':'Não houve vencedor único; nenhum ponto foi atribuído.'}</p>
 </div>
 
 ${rows.map((x,i)=>`
@@ -1273,6 +1293,7 @@ ${S.info?`<p class="small muted">${esc(S.info)}</p>`:''}
 /* ---------- Renderização ---------- */
 function render(){
 const ae=document.activeElement,id=ae&&ae.id,pos=ae&&ae.selectionStart;
+if(!S.room||S.room.status!=='finished')stopWinnerConfetti();
 
 if(S.room&&S.room.status==='playing'&&S.room.round!==lastAnnouncedRound){
 if(lastAnnouncedRound!==null)playFx('round');
@@ -1288,9 +1309,12 @@ $app.innerHTML=viewGame();
 }else{
 $app.innerHTML=viewFinished();
 const finishedGameId=S.room.gameId||S.code;
-if(S.isWinner&&confettiGameId!==finishedGameId){
+const savedWinner=(S.room.gameWinners||{})[finishedGameId]||null;
+if(savedWinner===S.uid&&confettiGameId!==finishedGameId){
 confettiGameId=finishedGameId;
 launchWinnerConfetti();
+}else if(savedWinner!==S.uid){
+stopWinnerConfetti();
 }
 }
 
