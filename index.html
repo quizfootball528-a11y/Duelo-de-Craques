@@ -159,7 +159,7 @@ const ESCUDOS_CLUBES={
 };
 const CLUB_ALIASES={'real madrid':['real madrid'],'barcelona':['barcelona','barca','barça','fc barcelona'],'atletico':['atletico madrid','atletico'],'man united':['manchester united','man united','united'],'man city':['manchester city','man city','city'],'bayern':['bayern munich','bayern munchen','fc bayern'],'dortmund':['borussia dortmund','dortmund'],'inter':['inter milan','internazionale','inter'],'milan':['ac milan','milan'],'psg':['paris saint germain','paris saint-germain','psg'],'porto':['fc porto','porto'],'ajax':['ajax amsterdam','ajax']};
 function crestUrl(team){const n=norm(team);for(const [club,url] of Object.entries(ESCUDOS_CLUBES)){const aliases=CLUB_ALIASES[norm(club)]||[norm(club)];if(aliases.includes(n)||n===norm(club)||aliases.some(a=>n.includes(a)&&a.length>5))return url;}return '';}
-function crestHtml(team,small=false){const url=crestUrl(team);return url?`<img class="club-crest ${small?'small':''}" src="${url}" alt="Escudo ${esc(team)}" loading="lazy" onerror="this.style.display='none'">`:''}
+function crestHtml(team,small=false){const url=crestUrl(team);return url?<img class="club-crest ${small?'small':''}" src="${url}" alt="Escudo ${esc(team)}" loading="lazy" onerror="this.style.display='none'">:''}
 
 /* ---------- Utilidades ---------- */
 const $app=document.getElementById('app');
@@ -400,13 +400,13 @@ async function sendPick(){
 }
 
 /* ---------- Telas ---------- */
-function themeChip(){const t=themeOf(S.room.theme);const direction=t.dir===1?'Vence quem somar MAIS':'Vence quem somar MENOS';const symbol=({'gols':'⚽','assist':'🎯','verm':'🟥','amar':'🟨','valorMais':'💎','valorMenos':'💰','alto':'📏','baixo':'📐','pique':'⚡','transf':'💶'})[t.id]||'🏆';return `<section class="theme-stage enter" aria-label="Tema da rodada: ${esc(t.label)}"><div><div class="theme-kicker">★ DESAFIO DA RODADA ★</div><div class="theme-title">${esc(t.label)}</div><p class="theme-rule">${direction} neste critério. Monte seu time e escolha com estratégia.</p></div><div class="theme-symbol" aria-hidden="true">${symbol}</div></section>`}
+function themeChip(){const t=themeOf(S.room.theme);const direction=t.dir===1?'Vence quem somar MAIS':'Vence quem somar MENOS';const symbol=({'gols':'⚽','assist':'🎯','verm':'🟥','amar':'🟨','valorMais':'💎','valorMenos':'💰','alto':'📏','baixo':'📐','pique':'⚡','transf':'💶'})[t.id]||'🏆';return <section class="theme-stage enter" aria-label="Tema da rodada: ${esc(t.label)}"><div><div class="theme-kicker">★ DESAFIO DA RODADA ★</div><div class="theme-title">${esc(t.label)}</div><p class="theme-rule">${direction} neste critério. Monte seu time e escolha com estratégia.</p></div><div class="theme-symbol" aria-hidden="true">${symbol}</div></section>}
 function viewHome(){
   const ok=S.db&&S.uid;
   return `
   <div><p class="label">Jogo para celular · 2 a 8 amigos</p><h1>Duelo de Craques</h1>
   <p class="muted" style="margin-top:8px">Sorteia o tema e os times. Cada um escolhe, de memória, o jogador que melhor se encaixa. Quem somar mais no tema vence.</p></div>
-  ${S.err?`<p class="err">${esc(S.err)}</p>`:''}
+  ${S.err?<p class="err">${esc(S.err)}</p>:''}
   <div class="card">
     <label class="label" for="nick">Seu apelido</label>
     <input id="nick" maxlength="16" value="${esc(S.name)}" placeholder="Ex.: Tiago">
@@ -417,7 +417,7 @@ function viewHome(){
   <div class="card">
     <h3>Criar sala</h3>
     <label class="label" for="league">Liga</label>
-    <select id="league">${Object.entries(LEAGUES).map(([k,v])=>`<option value="${k}" ${S.league===k?'selected':''}>${v}</option>`).join('')}</select>
+    <select id="league">${Object.entries(LEAGUES).map(([k,v])=><option value="${k}" ${S.league===k?'selected':''}>${v}</option>).join('')}</select>
     <details><summary>Importar dados reais (JSON)</summary>
       <p class="small muted" style="margin:8px 0">Sem isso, o jogo usa times e jogadores <b>fictícios de demonstração</b>. Formato: {"europa":{"Time":[{"name":"…","pos":"GK|ZAG|MEI|ATA","altura":190,"gols":0,"assist":0,"verm":0,"amar":0,"valor":10,"pique":32,"transf":8}]}}</p>
       <textarea id="imp" placeholder='{"europa":{...}}'>${esc(S.importText)}</textarea>
@@ -436,25 +436,25 @@ function viewLobby(){
   return `
   <div><p class="label">Código da sala</p><div class="code">${esc(r.code)}</div><p class="muted small">${esc(LEAGUES[r.league])}${r.datasetJson?' · dados importados':(r.real==='europa'?' · dados do Transfermarkt (transfermarkt-datasets, CC0), até jul/2026':' · dados fictícios de demonstração')}</p>
   ${r.real==='europa'&&!EURO?'<p class="err">Os dados reais não carregaram neste aparelho. Recarregue a página.</p>':''}</div>
-  ${S.err?`<p class="err">${esc(S.err)}</p>`:''}
+  ${S.err?<p class="err">${esc(S.err)}</p>:''}
   <div class="card"><h3>Jogadores (${pl.length})</h3>
-    <ul class="list">${pl.map(([id,p])=>`<li><span>${esc(p.name)}</span>${id===hostOf(r)?'<span class="chip">anfitrião</span>':''}</li>`).join('')}</ul>
+    <ul class="list">${pl.map(([id,p])=><li><span>${esc(p.name)}</span>${id===hostOf(r)?'<span class="chip">anfitrião</span>':''}</li>).join('')}</ul>
   </div>
   <div class="card"><label class="label" for="invite">Link de convite</label>
     <input id="invite" readonly value="${esc(inviteUrl(r.code))}">
     <button data-act="copy">Copiar link</button>
-    ${S.info?`<p class="small muted">${esc(S.info)}</p>`:''}
+    ${S.info?<p class="small muted">${esc(S.info)}</p>:''}
     <p class="small muted">Quem abrir o link entra direto nesta sala. Mande pelo WhatsApp ou onde preferir.</p></div>
-  ${host?`<button class="primary" data-act="start" ${pl.length<2?'disabled':''}>Sortear tema e começar</button><p class="small muted">${pl.length<2?'É necessário ter pelo menos 2 jogadores para começar.':'Todos prontos! Pode iniciar a partida.'} Passe o código para os amigos entrarem.</p>`
-        :`<p class="muted">Aguardando o anfitrião começar…</p>`}
+  ${host?<button class="primary" data-act="start" ${pl.length<2?'disabled':''}>Sortear tema e começar</button><p class="small muted">${pl.length<2?'É necessário ter pelo menos 2 jogadores para começar.':'Todos prontos! Pode iniciar a partida.'} Passe o código para os amigos entrarem.</p>
+        :<p class="muted">Aguardando o anfitrião começar…</p>}
   <button data-act="leave">Sair da sala</button>`;
 }
 function pitchHtml(filled,t,interactive){
-  return `<div class="pitch">${SLOT_LINES.map(line=>`<div class="line">${line.map(s=>{
+  return <div class="pitch">${SLOT_LINES.map(line=><div class="line">${line.map(s=>{
     const f=filled[s];
-    if(f)return `<div class="slot full"><b>${POS_NAME[slotPos(s)].toUpperCase()}</b><span>${esc(f.player.name)}</span><span class="v">${fmt(f.player[t.stat],t)}</span></div>`;
-    return `<button class="slot ${S.sel===s?'sel':''}" data-act="slot" data-slot="${s}" ${interactive?'':'disabled'}><b>${POS_NAME[slotPos(s)].toUpperCase()}</b><span class="muted">vazio</span></button>`;
-  }).join('')}</div>`).join('')}</div>`;
+    if(f)return <div class="slot full"><b>${POS_NAME[slotPos(s)].toUpperCase()}</b><span>${esc(f.player.name)}</span><span class="v">${fmt(f.player[t.stat],t)}</span></div>;
+    return <button class="slot ${S.sel===s?'sel':''}" data-act="slot" data-slot="${s}" ${interactive?'':'disabled'}><b>${POS_NAME[slotPos(s)].toUpperCase()}</b><span class="muted">vazio</span></button>;
+  }).join('')}</div>).join('')}</div>;
 }
 function viewGame(){
   const r=S.room,t=themeOf(r.theme),rd=r.round,team=r.teams[rd],st=resolve();
@@ -466,21 +466,21 @@ function viewGame(){
   const players=activePlayers(r);
   let action='';
   if(complete){
-    action=`<div class="card"><h3>Rodada ${rd+1} fechada</h3><ul class="list">${st.valid.filter(v=>v.round===rd).map(v=>`<li><span>${esc((r.players[v.uid]||{}).name||'?')}: ${esc(v.player.name)}</span><span class="big">${fmt(v.player[t.stat],t)}</span></li>`).join('')}</ul><p class="small muted">${rd>=5?'Calculando o resultado final…':'Próximo time saindo…'}</p></div>`;
+    action=<div class="card"><h3>Rodada ${rd+1} fechada</h3><ul class="list">${st.valid.filter(v=>v.round===rd).map(v=><li><span>${esc((r.players[v.uid]||{}).name||'?')}: ${esc(v.player.name)}</span><span class="big">${fmt(v.player[t.stat],t)}</span></li>).join('')}</ul><p class="small muted">${rd>=5?'Calculando o resultado final…':'Próximo time saindo…'}</p></div>;
   }else if(myValid){
-    action=`<div class="card"><p>Você enviou <b>${esc(myValid.player.name)}</b>. Aguardando os outros.</p></div>`;
+    action=<div class="card"><p>Você enviou <b>${esc(myValid.player.name)}</b>. Aguardando os outros.</p></div>;
   }else{
-    const lost=sentAny?`<p class="err">Seu último envio não valeu (alguém escolheu antes, ou não é desse time). Mande outro.</p>`:'';
+    const lost=sentAny?<p class="err">Seu último envio não valeu (alguém escolheu antes, ou não é desse time). Mande outro.</p>:'';
     action=`<div class="card">
       <p class="label">Posição escolhida: ${S.sel?POS_NAME[slotPos(S.sel)]:'nenhuma'}</p>
       <input id="guess" autocomplete="off" autocapitalize="words" placeholder="Digite o nome do jogador do ${esc(team)}" value="${esc(S.draft)}"><p class="small muted">Pode escrever sem acentos ou com pequenos erros de digitação; nomes ambíguos exigem mais precisão.</p>
-      ${lost}${S.err?`<p class="err">${esc(S.err)}</p>`:''}
+      ${lost}${S.err?<p class="err">${esc(S.err)}</p>:''}
       <button class="primary" data-act="send" ${S.busy||!S.sel?'disabled':''}>Enviar</button></div>`;
   }
   const left=Math.min(MAX_SKIPS,(r.spare||[]).length)-(r.skips||0);
-  const skipBtn=complete?'':`<button data-act="skip" ${left>0?'':'disabled'}>Pular este time (restam ${Math.max(left,0)} de ${MAX_SKIPS} na partida)</button>`;
+  const skipBtn=complete?'':<button data-act="skip" ${left>0?'':'disabled'}>Pular este time (restam ${Math.max(left,0)} de ${MAX_SKIPS} na partida)</button>;
   const past=[];
-  for(let i=0;i<rd;i++){past.push(`<li><span class="club-name">${crestHtml(r.teams[i],true)}${i+1}. ${esc(r.teams[i])}</span><span class="small muted">${st.valid.filter(v=>v.round===i).length} escolhas</span></li>`)}
+  for(let i=0;i<rd;i++){past.push(<li><span class="club-name">${crestHtml(r.teams[i],true)}${i+1}. ${esc(r.teams[i])}</span><span class="small muted">${st.valid.filter(v=>v.round===i).length} escolhas</span></li>)}
   return `
   <div class="row between"><span class="chip">Sala ${esc(r.code)}</span><span class="chip">Rodada ${rd+1}/6</span><button class="sound-toggle" data-act="sound" aria-pressed="${soundEnabled()}">${soundEnabled()?'🔊 Sons ligados':'🔇 Sons desligados'}</button></div>
   ${themeChip()}
@@ -489,8 +489,8 @@ function viewGame(){
   ${pitchHtml(mine,t,!myValid&&!complete)}
   ${action}
   ${skipBtn}
-  <div class="row">${players.map(([id,p])=>{const done=st.valid.some(v=>v.uid===id&&v.round===rd);return `<span class="chip ${done?'ok':''}">${esc(p.name)} ${done?'✓':'…'}</span>`}).join('')}</div>
-  ${past.length?`<details><summary>Times anteriores</summary><ul class="list" style="margin-top:8px">${past.join('')}</ul></details>`:''}
+  <div class="row">${players.map(([id,p])=>{const done=st.valid.some(v=>v.uid===id&&v.round===rd);return <span class="chip ${done?'ok':''}">${esc(p.name)} ${done?'✓':'…'}</span>}).join('')}</div>
+  ${past.length?<details><summary>Times anteriores</summary><ul class="list" style="margin-top:8px">${past.join('')}</ul></details>:''}
   <button data-act="leave">Sair da partida</button>`;
 }
 function viewFinished(){
@@ -502,7 +502,7 @@ function viewFinished(){
   return `
   <div><p class="label">Fim de jogo</p><h2>${esc(rows[0]?rows[0].name:'')} venceu</h2><p class="muted small">${esc(t.label)}: ${t.dir===1?'vence quem somar mais':'vence quem somar menos'}</p></div>
   ${rows.map((x,i)=>`<div class="card ${i===0?'win':''}"><div class="row between"><h3>${i+1}. ${esc(x.name)}</h3><span class="big">${fmt(x.total,t)}</span></div>
-    <ul class="list">${SLOTS.map(s=>x.f[s]?`<li><span>${POS_NAME[slotPos(s)]}: ${esc(x.f[s].player.name)} <span class="small muted">(${crestHtml(x.f[s].team,true)}${esc(x.f[s].team)})</span></span><span>${fmt(x.f[s].player[t.stat],t)}</span></li>`:`<li><span class="muted">${POS_NAME[slotPos(s)]}: sem escolha</span><span>—</span></li>`).join('')}</ul></div>`).join('')}
+    <ul class="list">${SLOTS.map(s=>x.f[s]?<li><span>${POS_NAME[slotPos(s)]}: ${esc(x.f[s].player.name)} <span class="small muted">(${crestHtml(x.f[s].team,true)}${esc(x.f[s].team)})</span></span><span>${fmt(x.f[s].player[t.stat],t)}</span></li>:<li><span class="muted">${POS_NAME[slotPos(s)]}: sem escolha</span><span>—</span></li>).join('')}</ul></div>`).join('')}
   <button data-act="leave">Voltar ao início</button>`;
 }
 
