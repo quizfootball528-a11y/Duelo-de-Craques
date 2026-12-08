@@ -42,7 +42,7 @@ button:disabled{opacity:.45;cursor:default}
 .chip{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:99px;background:var(--surface-2);border:1px solid var(--line);font-size:.8rem;font-weight:600}
 .chip.ok{border-color:var(--good);color:var(--good)}
 .chip.theme{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
-.theme-stage{position:relative;overflow:hidden;padding:clamp(18px,3vw,30px);border:1px solid #ff9b68;border-radius:20px;background:radial-gradient(ellipse at 90% 0%,#ff7a3d35,transparent 48%),linear-gradient(120deg,#24394c,#142434 65%,#101b27);box-shadow:0 14px 38px #0005,inset 0 1px #ffffff18;display:flex;align-items:center;justify-content:space-between;gap:18px;isolation:isolate}
+.theme-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:9px;margin:10px 0 16px}.theme-option{display:flex;align-items:center;gap:9px;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:#ffffff08;cursor:pointer;font-weight:650}.theme-option input{width:18px;height:18px;accent-color:var(--accent);flex:none}.theme-stage{position:relative;overflow:hidden;padding:clamp(18px,3vw,30px);border:1px solid #ff9b68;border-radius:20px;background:radial-gradient(ellipse at 90% 0%,#ff7a3d35,transparent 48%),linear-gradient(120deg,#24394c,#142434 65%,#101b27);box-shadow:0 14px 38px #0005,inset 0 1px #ffffff18;display:flex;align-items:center;justify-content:space-between;gap:18px;isolation:isolate}
 .theme-stage:before{content:"";position:absolute;z-index:-1;width:220px;height:220px;border:1px solid #ff9b6844;border-radius:50%;right:-45px;top:-100px;box-shadow:0 0 0 22px #ff9b6810,0 0 0 48px #ff9b6809}
 .theme-kicker{font-size:.72rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#ffb18b}
 .theme-title{font-family:var(--display);font-size:clamp(1.8rem,4.5vw,3.2rem);font-weight:800;line-height:1.02;letter-spacing:-.035em;margin-top:5px}
@@ -94,6 +94,7 @@ details summary{cursor:pointer;color:var(--muted);font-size:.85rem}
 
 <script>
 /* ---------- Temas ---------- */
+const SELECTABLE_THEME_IDS=['valorMais','valorMenos','alto','baixo'];
 const THEMES=[
 {id:'gols',label:'Mais gols',stat:'gols',dir:1,unit:'gols'},
 {id:'assist',label:'Mais assistências',stat:'assist',dir:1,unit:'assist.'},
@@ -279,7 +280,7 @@ const lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 const S={
 db:null,uid:null,name:lsGet('dc_name'),code:null,room:null,picks:[],
 unsubRoom:null,unsubPicks:null,err:'',info:'',sel:null,draft:'',
-league:'europa',busy:false,importText:'',loadTimer:null,advanced:{}
+league:'europa',busy:false,importText:'',loadTimer:null,advanced:{},selectedThemes:SELECTABLE_THEME_IDS.slice()
 };
 
 let EURO=null;
@@ -424,7 +425,7 @@ if(!room||!room.teams)return {valid:res,used,filled};
 
 for(let r=0;r<=(room.round||0)&&r<room.teams.length;r++){
 const team=room.teams[r];
-const ps=S.picks.filter(p=>p.round===r&&(p.team===undefined||p.team===team)).sort((a,b)=>a.ts-b.ts||(a.id<b.id?-1:1));
+const ps=S.picks.filter(p=>(!room.gameId||p.gameId===room.gameId)&&p.round===r&&(p.team===undefined||p.team===team)).sort((a,b)=>a.ts-b.ts||(a.id<b.id?-1:1));
 const done=new Set();
 
 for(const pk of ps){
@@ -648,8 +649,8 @@ return;
 const r=s.data();
 
 if(!(r.players&&r.players[S.uid])){
-if(r.status!=='lobby'){
-S.err='Essa partida já começou.';
+if(!['lobby','finished'].includes(r.status)){
+S.err='Essa partida já começou. Aguarde o resultado para entrar na próxima.';
 return;
 }
 await S.db.doc('rooms/'+code).update({players:{[S.uid]:{name:S.name}}});
@@ -669,6 +670,10 @@ S.err='Não foi possível entrar ('+(e.code||'erro')+').';
 }
 
 async function createRoom(){
+if(!S.selectedThemes.length){
+S.err='Selecione pelo menos um tema para a partida.';
+return render();
+}
 if(!S.name){
 S.err='Digite seu apelido.';
 return render();
@@ -705,6 +710,7 @@ status:'lobby',
 round:0,
 players:{[S.uid]:{name:S.name}},
 datasetJson:ds,
+themes:S.selectedThemes.filter(id=>SELECTABLE_THEME_IDS.includes(id)),
 real:(!ds&&S.league==='europa')?'europa':'',
 createdAt:Date.now()
 });
@@ -735,12 +741,18 @@ return render();
 }
 
 const order=shuffle(names);
+const selected=(S.room.themes||SELECTABLE_THEME_IDS).filter(id=>SELECTABLE_THEME_IDS.includes(id));
 const tm=dataset()._temas;
-const pool=tm?THEMES.filter(t=>tm.includes(t.id)):THEMES;
+const pool=THEMES.filter(t=>selected.includes(t.id)&&(!tm||tm.includes(t.id)));
+if(!pool.length){
+S.err='Nenhum dos temas selecionados possui dados disponíveis. Ajuste os dados da partida.';
+return render();
+}
 
 try{
 await S.db.doc('rooms/'+S.code).update({
 status:'playing',
+gameId:(window.crypto&&crypto.randomUUID)?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2),
 round:0,
 theme:pool[Math.floor(Math.random()*pool.length)].id,
 teams:order.slice(0,6),
@@ -834,6 +846,7 @@ render();
 try{
 await S.db.collection('rooms/'+S.code+'/picks').add({
 round:rd,
+gameId:r.gameId||'legacy',
 uid:S.uid,
 slot:S.sel,
 text:S.draft,
@@ -847,6 +860,29 @@ S.err='Falha ao enviar ('+(e.code||'')+'). Tente de novo.';
 
 S.busy=false;
 render();
+}
+
+
+async function prepareRematch(){
+  if(!S.room||hostOf(S.room)!==S.uid){
+    S.err='Somente o anfitrião pode preparar a próxima partida.';
+    return render();
+  }
+  try{
+    await S.db.doc('rooms/'+S.code).update({
+      status:'lobby',
+      round:0,
+      teams:[],
+      theme:null,
+      skips:0,
+      spare:[]
+    });
+    S.err='';
+    S.info='Sala aberta! Os jogadores podem permanecer ou novos amigos podem entrar pelo mesmo link.';
+  }catch(e){
+    S.err='Não foi possível reabrir a sala ('+(e.code||'erro')+').';
+  }
+  render();
 }
 
 /* ---------- Tema da rodada ---------- */
@@ -905,6 +941,14 @@ ${Object.entries(LEAGUES).map(([k,v])=>`
 <option value="${k}" ${S.league===k?'selected':''}>${v}</option>
 `).join('')}
 </select>
+
+<label class="label" style="display:block;margin-top:16px">Temas da partida</label>
+<p class="small muted">Selecione quais temas poderão ser sorteados durante o jogo. Escolha pelo menos um.</p>
+<div class="theme-options">
+${THEMES.filter(t=>SELECTABLE_THEME_IDS.includes(t.id)).map(t=>`
+<label class="theme-option"><input type="checkbox" data-theme="${t.id}" ${S.selectedThemes.includes(t.id)?'checked':''}> <span>${t.id==='valorMais'?'💰':t.id==='valorMenos'?'💸':t.id==='alto'?'📏':'↕️'} ${esc(t.label)}</span></label>
+`).join('')}
+</div>
 
 <details>
 <summary>Importar dados reais (JSON)</summary>
@@ -1105,7 +1149,7 @@ function viewFinished(){
 const r=S.room,t=themeOf(r.theme),st=resolve();
 
 const rows=Object.entries(r.players||{})
-.filter(([id])=>!(r.left&&r.left[id]))
+.filter(([id])=>!(r.left&&r.left[id])&&st.valid.some(v=>v.uid===id))
 .map(([id,p])=>{
 const f=st.filled[id]||{};
 const vals=SLOTS.map(s=>f[s]?f[s].player[t.stat]:null);
@@ -1123,7 +1167,12 @@ n:vals.filter(v=>v!==null).length
 ?b.total-a.total
 :(a.n<6?1:0)-(b.n<6?1:0)||a.total-b.total);
 
+const host=hostOf(r)===S.uid;
 return `
+<div class="row between">
+<span class="chip">Sala ${esc(r.code)}</span>
+<span class="chip ok">Resultado salvo</span>
+</div>
 <div class="winner-heading">
 <p class="label">Fim de jogo</p>
 <h2>🏆 ${esc(rows[0]?rows[0].name:'')} venceu!</h2>
@@ -1156,7 +1205,19 @@ ${POS_NAME[slotPos(s)]}: ${esc(x.f[s].player.name)}
 </div>
 `).join('')}
 
-<button data-act="leave">Voltar ao início</button>
+<div class="card">
+<h3>A sala continua aberta</h3>
+<p class="small muted">O código e o link continuam os mesmos. Você não precisa sair nem criar outra sala para jogar novamente.</p>
+<label class="label" for="invite">Link para convidar mais jogadores</label>
+<input id="invite" readonly value="${esc(inviteUrl(r.code))}">
+<button data-act="copy">Copiar link</button>
+${host
+? '<button class="primary" data-act="replay">Preparar nova partida nesta sala</button>'
+: '<p class="small muted">Aguardando o anfitrião preparar a próxima partida. Você pode permanecer nesta sala.</p>'}
+${S.err?`<p class="err">${esc(S.err)}</p>`:''}
+${S.info?`<p class="small muted">${esc(S.info)}</p>`:''}
+</div>
+<button data-act="leave">Sair da sala</button>
 `;
 }
 
@@ -1204,6 +1265,11 @@ if(e.target.id==='imp')S.importText=e.target.value;
 
 $app.addEventListener('change',e=>{
 if(e.target.id==='league')S.league=e.target.value;
+if(e.target.matches('[data-theme]')){
+const id=e.target.dataset.theme;
+if(e.target.checked&&!S.selectedThemes.includes(id))S.selectedThemes.push(id);
+if(!e.target.checked)S.selectedThemes=S.selectedThemes.filter(x=>x!==id);
+}
 });
 
 $app.addEventListener('keydown',e=>{
@@ -1244,6 +1310,10 @@ render();
 
 else if(a==='start'){
 startGame();
+}
+
+else if(a==='replay'){
+prepareRematch();
 }
 
 else if(a==='slot'){
@@ -1303,7 +1373,7 @@ try{location.hash=''}catch(err){}
 
 render();
 
-if(code&&st&&st!=='finished'){
+if(code&&st){
 try{
 await S.db.doc('rooms/'+code).update({left:{[S.uid]:true}});
 }catch(e){}
