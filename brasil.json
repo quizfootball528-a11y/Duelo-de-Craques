@@ -1,0 +1,1678 @@
+{
+  "_temas": [
+    "valorMais",
+    "valorMenos",
+    "alto",
+    "baixo"
+  ],
+  "brasil": {
+    "FLAMENGO": [
+      {
+        "id": 1,
+        "name": "Agustín Rossi",
+        "pos": "GK",
+        "altura": 193,
+        "valor": 10.0
+      },
+      {
+        "id": 2,
+        "name": "Andrew",
+        "pos": "GK",
+        "altura": 189,
+        "valor": 5.0
+      },
+      {
+        "id": 3,
+        "name": "Dyogo Alves",
+        "pos": "GK",
+        "altura": 188,
+        "valor": 0.4
+      },
+      {
+        "id": 4,
+        "name": "Léo Ortiz",
+        "pos": "ZAG",
+        "altura": 185,
+        "valor": 12.0
+      },
+      {
+        "id": 5,
+        "name": "Léo Pereira",
+        "pos": "ZAG",
+        "altura": 189,
+        "valor": 12.0
+      },
+      {
+        "id": 6,
+        "name": "Vitão",
+        "pos": "ZAG",
+        "altura": 186,
+        "valor": 10.0
+      },
+      {
+        "id": 7,
+        "name": "Danilo",
+        "pos": "ZAG",
+        "altura": 184,
+        "valor": 1.5
+      },
+      {
+        "id": 8,
+        "name": "João Souza",
+        "pos": "ZAG",
+        "altura": 187,
+        "valor": 0.8
+      },
+      {
+        "id": 9,
+        "name": "Ayrton Lucas",
+        "pos": "ZAG",
+        "altura": 180,
+        "valor": 4.0
+      },
+      {
+        "id": 10,
+        "name": "Alex Sandro",
+        "pos": "ZAG",
+        "altura": 180,
+        "valor": 1.0
+      },
+      {
+        "id": 11,
+        "name": "Emerson Royal",
+        "pos": "ZAG",
+        "altura": 183,
+        "valor": 5.0
+      },
+      {
+        "id": 12,
+        "name": "Guillermo Varela",
+        "pos": "ZAG",
+        "altura": 174,
+        "valor": 1.0
+      },
+      {
+        "id": 13,
+        "name": "Evertton Araújo",
+        "pos": "MEI",
+        "altura": 184,
+        "valor": 14.0
+      },
+      {
+        "id": 14,
+        "name": "Erick Pulgar",
+        "pos": "MEI",
+        "altura": 188,
+        "valor": 4.5
+      },
+      {
+        "id": 15,
+        "name": "Jorginho",
+        "pos": "MEI",
+        "altura": 180,
+        "valor": 3.5
+      },
+      {
+        "id": 16,
+        "name": "Nicolás de la Cruz",
+        "pos": "MEI",
+        "altura": 167,
+        "valor": 7.0
+      },
+      {
+        "id": 17,
+        "name": "Saúl Ñíguez",
+        "pos": "MEI",
+        "altura": 184,
+        "valor": 1.0
+      },
+      {
+        "id": 18,
+        "name": "Lucas Paquetá",
+        "pos": "MEI",
+        "altura": 183,
+        "valor": 27.0
+      },
+      {
+        "id": 19,
+        "name": "Jorge Carrascal",
+        "pos": "MEI",
+        "altura": 180,
+        "valor": 15.0
+      },
+      {
+        "id": 20,
+        "name": "Giorgian de Arrascaeta",
+        "pos": "MEI",
+        "altura": 177,
+        "valor": 14.0
+      },
+      {
+        "id": 21,
+        "name": "Samuel Lino",
+        "pos": "ATA",
+        "altura": 177,
+        "valor": 20.0
+      },
+      {
+        "id": 22,
+        "name": "Gonzalo Plata",
+        "pos": "ATA",
+        "altura": 178,
+        "valor": 9.0
+      },
+      {
+        "id": 23,
+        "name": "Luiz Araújo",
+        "pos": "ATA",
+        "altura": 175,
+        "valor": 7.0
+      },
+      {
+        "id": 24,
+        "name": "Anthony Valencia",
+        "pos": "ATA",
+        "altura": 173,
+        "valor": 1.8
+      },
+      {
+        "id": 25,
+        "name": "Pedro",
+        "pos": "ATA",
+        "altura": 185,
+        "valor": 22.0
+      },
+      {
+        "id": 26,
+        "name": "Joaquín Freitas",
+        "pos": "ATA",
+        "altura": 177,
+        "valor": 2.0
+      },
+      {
+        "id": 27,
+        "name": "Bruno Henrique",
+        "pos": "ATA",
+        "altura": 184,
+        "valor": 0.75
+      }
+    ],
+    "SANTOS": [
+      {
+        "id": 28,
+        "name": "Gabriel Brazão",
+        "pos": "GK",
+        "altura": 192,
+        "valor": 12.0
+      },
+      {
+        "id": 29,
+        "name": "João Paulo",
+        "pos": "GK",
+        "altura": 188,
+        "valor": 2.0
+      },
+      {
+        "id": 30,
+        "name": "Diógenes",
+        "pos": "GK",
+        "altura": 190,
+        "valor": 0.2
+      },
+      {
+        "id": 31,
+        "name": "João Fernandes",
+        "pos": "GK",
+        "altura": 190
+      },
+      {
+        "id": 32,
+        "name": "Rodrigo Falcão",
+        "pos": "GK",
+        "altura": 191
+      },
+      {
+        "id": 33,
+        "name": "João Ananias",
+        "pos": "ZAG",
+        "altura": 188,
+        "valor": 5.0
+      },
+      {
+        "id": 34,
+        "name": "Lucas Veríssimo",
+        "pos": "ZAG",
+        "altura": 188,
+        "valor": 4.0
+      },
+      {
+        "id": 35,
+        "name": "Alexis Duarte",
+        "pos": "ZAG",
+        "altura": 185,
+        "valor": 1.8
+      },
+      {
+        "id": 36,
+        "name": "Willian Arão",
+        "pos": "ZAG",
+        "altura": 181,
+        "valor": 0.8
+      },
+      {
+        "id": 37,
+        "name": "Luan Peres",
+        "pos": "ZAG",
+        "altura": 190,
+        "valor": 0.7
+      },
+      {
+        "id": 38,
+        "name": "João Alencar",
+        "pos": "ZAG",
+        "altura": 187
+      },
+      {
+        "id": 39,
+        "name": "Vinicius Lira",
+        "pos": "ZAG",
+        "altura": 187,
+        "valor": 4.0
+      },
+      {
+        "id": 40,
+        "name": "Gonzalo Escobar",
+        "pos": "ZAG",
+        "altura": 171,
+        "valor": 0.8
+      },
+      {
+        "id": 41,
+        "name": "Gabriel Menino",
+        "pos": "ZAG",
+        "altura": 176,
+        "valor": 7.0
+      },
+      {
+        "id": 42,
+        "name": "Igor Vinícius",
+        "pos": "ZAG",
+        "altura": 174,
+        "valor": 2.0
+      },
+      {
+        "id": 43,
+        "name": "Rodinei",
+        "pos": "ZAG",
+        "altura": 175,
+        "valor": 0.8
+      },
+      {
+        "id": 44,
+        "name": "Arthur Melo",
+        "pos": "MEI",
+        "altura": 172,
+        "valor": 3.5
+      },
+      {
+        "id": 45,
+        "name": "Gustavinho",
+        "pos": "MEI",
+        "valor": 2.0
+      },
+      {
+        "id": 46,
+        "name": "Christian Oliva",
+        "pos": "MEI",
+        "altura": 178,
+        "valor": 1.4
+      },
+      {
+        "id": 47,
+        "name": "João Schmidt",
+        "pos": "MEI",
+        "altura": 183,
+        "valor": 0.7
+      },
+      {
+        "id": 48,
+        "name": "Gabriel Bontempo",
+        "pos": "MEI",
+        "altura": 181,
+        "valor": 12.0
+      },
+      {
+        "id": 49,
+        "name": "Neymar",
+        "pos": "MEI",
+        "altura": 175,
+        "valor": 8.0
+      },
+      {
+        "id": 50,
+        "name": "Miguelito",
+        "pos": "MEI",
+        "altura": 177,
+        "valor": 5.0
+      },
+      {
+        "id": 51,
+        "name": "Philippe Coutinho",
+        "pos": "MEI",
+        "altura": 172,
+        "valor": 2.5
+      },
+      {
+        "id": 52,
+        "name": "Lima",
+        "pos": "MEI",
+        "altura": 181,
+        "valor": 2.0
+      },
+      {
+        "id": 53,
+        "name": "Thaciano",
+        "pos": "MEI",
+        "altura": 182,
+        "valor": 1.0
+      },
+      {
+        "id": 54,
+        "name": "Nadson",
+        "pos": "MEI",
+        "altura": 171,
+        "valor": 1.0
+      },
+      {
+        "id": 55,
+        "name": "Pepê Fermino",
+        "pos": "MEI"
+      },
+      {
+        "id": 56,
+        "name": "Álvaro Barreal",
+        "pos": "ATA",
+        "altura": 172,
+        "valor": 7.0
+      },
+      {
+        "id": 57,
+        "name": "Everton",
+        "pos": "ATA",
+        "altura": 174,
+        "valor": 6.0
+      },
+      {
+        "id": 58,
+        "name": "Moisés",
+        "pos": "ATA",
+        "altura": 177,
+        "valor": 2.0
+      },
+      {
+        "id": 59,
+        "name": "Gustavo Caballero",
+        "pos": "ATA",
+        "altura": 189,
+        "valor": 1.0
+      },
+      {
+        "id": 60,
+        "name": "Mateus Xavier",
+        "pos": "ATA",
+        "valor": 0.4
+      },
+      {
+        "id": 61,
+        "name": "Benjamín Rollheiser",
+        "pos": "ATA",
+        "altura": 172,
+        "valor": 11.0
+      },
+      {
+        "id": 62,
+        "name": "Andrey Quintino",
+        "pos": "ATA",
+        "altura": 176
+      },
+      {
+        "id": 63,
+        "name": "Enzo Boer",
+        "pos": "ATA",
+        "altura": 170
+      },
+      {
+        "id": 64,
+        "name": "Gabriel Barbosa",
+        "pos": "ATA",
+        "altura": 178,
+        "valor": 4.0
+      },
+      {
+        "id": 65,
+        "name": "Rony",
+        "pos": "ATA",
+        "altura": 167,
+        "valor": 3.0
+      }
+    ],
+    "SAO PAULO": [
+      {
+        "id": 66,
+        "name": "Carlos Coronel",
+        "pos": "GK",
+        "altura": 192,
+        "valor": 1.5
+      },
+      {
+        "id": 67,
+        "name": "Rafael",
+        "pos": "GK",
+        "altura": 192,
+        "valor": 0.3
+      },
+      {
+        "id": 68,
+        "name": "Young",
+        "pos": "GK",
+        "altura": 202,
+        "valor": 0.1
+      },
+      {
+        "id": 69,
+        "name": "João Pedro",
+        "pos": "GK",
+        "altura": 191
+      },
+      {
+        "id": 70,
+        "name": "Felipe Preis",
+        "pos": "GK",
+        "altura": 187
+      },
+      {
+        "id": 71,
+        "name": "Sabino",
+        "pos": "ZAG",
+        "altura": 185,
+        "valor": 1.0
+      },
+      {
+        "id": 72,
+        "name": "Matheus Belém",
+        "pos": "ZAG",
+        "altura": 186,
+        "valor": 0.8
+      },
+      {
+        "id": 73,
+        "name": "Rafael Tolói",
+        "pos": "ZAG",
+        "altura": 185,
+        "valor": 0.8
+      },
+      {
+        "id": 74,
+        "name": "Domingos Duarte",
+        "pos": "ZAG",
+        "altura": 192,
+        "valor": 0.8
+      },
+      {
+        "id": 75,
+        "name": "Luis Osorio",
+        "pos": "ZAG",
+        "altura": 191,
+        "valor": 0.5
+      },
+      {
+        "id": 76,
+        "name": "Robert Arboleda",
+        "pos": "ZAG",
+        "altura": 189,
+        "valor": 0.3
+      },
+      {
+        "id": 77,
+        "name": "Isac",
+        "pos": "ZAG",
+        "altura": 186
+      },
+      {
+        "id": 78,
+        "name": "Iago",
+        "pos": "ZAG",
+        "altura": 181,
+        "valor": 3.0
+      },
+      {
+        "id": 79,
+        "name": "Enzo Díaz",
+        "pos": "ZAG",
+        "altura": 177,
+        "valor": 3.0
+      },
+      {
+        "id": 80,
+        "name": "Wendell",
+        "pos": "ZAG",
+        "altura": 176,
+        "valor": 1.2
+      },
+      {
+        "id": 81,
+        "name": "Nicolas",
+        "pos": "ZAG",
+        "altura": 176
+      },
+      {
+        "id": 82,
+        "name": "Pedro Lima",
+        "pos": "ZAG",
+        "altura": 174,
+        "valor": 4.0
+      },
+      {
+        "id": 83,
+        "name": "Aurélio Buta",
+        "pos": "ZAG",
+        "altura": 172,
+        "valor": 1.5
+      },
+      {
+        "id": 84,
+        "name": "Lucas Ramon",
+        "pos": "ZAG",
+        "altura": 180,
+        "valor": 0.7
+      },
+      {
+        "id": 85,
+        "name": "Cédric Soares",
+        "pos": "ZAG",
+        "altura": 171,
+        "valor": 0.5
+      },
+      {
+        "id": 86,
+        "name": "Igor Felisberto",
+        "pos": "ZAG",
+        "altura": 175
+      },
+      {
+        "id": 87,
+        "name": "Pablo Maia",
+        "pos": "MEI",
+        "altura": 178,
+        "valor": 4.0
+      },
+      {
+        "id": 88,
+        "name": "Newton",
+        "pos": "MEI",
+        "altura": 188,
+        "valor": 3.0
+      },
+      {
+        "id": 89,
+        "name": "Marcos Antônio",
+        "pos": "MEI",
+        "altura": 166,
+        "valor": 14.0
+      },
+      {
+        "id": 90,
+        "name": "Damián Bobadilla",
+        "pos": "MEI",
+        "altura": 181,
+        "valor": 8.0
+      },
+      {
+        "id": 91,
+        "name": "Djhordney",
+        "pos": "MEI",
+        "altura": 174,
+        "valor": 2.0
+      },
+      {
+        "id": 92,
+        "name": "Danielzinho",
+        "pos": "MEI",
+        "altura": 166,
+        "valor": 1.0
+      },
+      {
+        "id": 93,
+        "name": "Cauly",
+        "pos": "MEI",
+        "altura": 175,
+        "valor": 2.0
+      },
+      {
+        "id": 94,
+        "name": "Pedro Ferreira",
+        "pos": "MEI",
+        "altura": 175
+      },
+      {
+        "id": 95,
+        "name": "Ferreirinha",
+        "pos": "ATA",
+        "altura": 176,
+        "valor": 3.0
+      },
+      {
+        "id": 96,
+        "name": "Lucca",
+        "pos": "ATA",
+        "altura": 172,
+        "valor": 3.0
+      },
+      {
+        "id": 97,
+        "name": "Victor Sá",
+        "pos": "ATA",
+        "altura": 178,
+        "valor": 2.0
+      },
+      {
+        "id": 98,
+        "name": "Tetê",
+        "pos": "ATA",
+        "altura": 172,
+        "valor": 1.0
+      },
+      {
+        "id": 99,
+        "name": "Artur",
+        "pos": "ATA",
+        "altura": 168,
+        "valor": 8.0
+      },
+      {
+        "id": 100,
+        "name": "Lucas Moura",
+        "pos": "ATA",
+        "altura": 172,
+        "valor": 2.0
+      },
+      {
+        "id": 101,
+        "name": "Ryan Francisco",
+        "pos": "ATA",
+        "altura": 175,
+        "valor": 4.0
+      },
+      {
+        "id": 102,
+        "name": "André Silva",
+        "pos": "ATA",
+        "altura": 181,
+        "valor": 2.5
+      },
+      {
+        "id": 103,
+        "name": "Jonathan Calleri",
+        "pos": "ATA",
+        "altura": 181,
+        "valor": 1.5
+      },
+      {
+        "id": 104,
+        "name": "Luciano",
+        "pos": "ATA",
+        "altura": 181,
+        "valor": 1.0
+      },
+      {
+        "id": 105,
+        "name": "Gustavo Santana",
+        "pos": "ATA",
+        "altura": 183,
+        "valor": 1.0
+      }
+    ],
+    "PALMEIRAS": [
+      {
+        "id": 106,
+        "name": "Carlos Miguel",
+        "pos": "GK",
+        "altura": 204,
+        "valor": 9.0
+      },
+      {
+        "id": 107,
+        "name": "Marcelo Lomba",
+        "pos": "GK",
+        "altura": 189,
+        "valor": 0.075
+      },
+      {
+        "id": 108,
+        "name": "Bruno Bertinato",
+        "pos": "GK",
+        "altura": 194
+      },
+      {
+        "id": 109,
+        "name": "Murilo",
+        "pos": "ZAG",
+        "altura": 188,
+        "valor": 5.0
+      },
+      {
+        "id": 110,
+        "name": "Alexander Barboza",
+        "pos": "ZAG",
+        "altura": 193,
+        "valor": 4.5
+      },
+      {
+        "id": 111,
+        "name": "Bruno Fuchs",
+        "pos": "ZAG",
+        "altura": 190,
+        "valor": 4.0
+      },
+      {
+        "id": 112,
+        "name": "Luis Benedetti",
+        "pos": "ZAG",
+        "altura": 197,
+        "valor": 4.0
+      },
+      {
+        "id": 113,
+        "name": "Gustavo Gómez",
+        "pos": "ZAG",
+        "altura": 185,
+        "valor": 3.5
+      },
+      {
+        "id": 114,
+        "name": "Joaquín Piquerez",
+        "pos": "ZAG",
+        "altura": 185,
+        "valor": 12.0
+      },
+      {
+        "id": 115,
+        "name": "Jefté",
+        "pos": "ZAG",
+        "altura": 183,
+        "valor": 4.0
+      },
+      {
+        "id": 116,
+        "name": "Arthur Gabriel",
+        "pos": "ZAG",
+        "altura": 177,
+        "valor": 4.0
+      },
+      {
+        "id": 117,
+        "name": "Agustín Giay",
+        "pos": "ZAG",
+        "altura": 180,
+        "valor": 11.0
+      },
+      {
+        "id": 118,
+        "name": "Khellven",
+        "pos": "ZAG",
+        "altura": 176,
+        "valor": 6.0
+      },
+      {
+        "id": 119,
+        "name": "Marlon Freitas",
+        "pos": "MEI",
+        "altura": 185,
+        "valor": 6.0
+      },
+      {
+        "id": 120,
+        "name": "Emiliano Martínez",
+        "pos": "MEI",
+        "altura": 184,
+        "valor": 5.0
+      },
+      {
+        "id": 121,
+        "name": "Luis Pacheco",
+        "pos": "MEI",
+        "altura": 180,
+        "valor": 1.5
+      },
+      {
+        "id": 122,
+        "name": "Andreas Pereira",
+        "pos": "MEI",
+        "altura": 178,
+        "valor": 14.0
+      },
+      {
+        "id": 123,
+        "name": "Lucas Evangelista",
+        "pos": "MEI",
+        "altura": 181,
+        "valor": 4.0
+      },
+      {
+        "id": 124,
+        "name": "Larson",
+        "pos": "MEI",
+        "altura": 183,
+        "valor": 1.0
+      },
+      {
+        "id": 125,
+        "name": "Mauricio",
+        "pos": "MEI",
+        "altura": 175,
+        "valor": 18.0
+      },
+      {
+        "id": 126,
+        "name": "Erick Belé",
+        "pos": "MEI",
+        "altura": 183,
+        "valor": 1.0
+      },
+      {
+        "id": 127,
+        "name": "Ramón Sosa",
+        "pos": "ATA",
+        "altura": 178,
+        "valor": 10.0
+      },
+      {
+        "id": 128,
+        "name": "Felipe Anderson",
+        "pos": "ATA",
+        "altura": 175,
+        "valor": 1.0
+      },
+      {
+        "id": 129,
+        "name": "Jhon Arias",
+        "pos": "ATA",
+        "altura": 168,
+        "valor": 15.0
+      },
+      {
+        "id": 130,
+        "name": "Paulinho",
+        "pos": "ATA",
+        "altura": 177,
+        "valor": 7.0
+      },
+      {
+        "id": 131,
+        "name": "Vitor Roque",
+        "pos": "ATA",
+        "altura": 174,
+        "valor": 38.0
+      },
+      {
+        "id": 132,
+        "name": "José Manuel López OU *FLACO*",
+        "pos": "ATA",
+        "altura": 190,
+        "valor": 30.0
+      }
+    ],
+    "VASCO": [
+      {
+        "id": 133,
+        "name": "Léo Jardim",
+        "pos": "GK",
+        "altura": 188,
+        "valor": 7.0
+      },
+      {
+        "id": 134,
+        "name": "Daniel Fuzato",
+        "pos": "GK",
+        "altura": 190,
+        "valor": 0.9
+      },
+      {
+        "id": 135,
+        "name": "Pablo",
+        "pos": "GK",
+        "altura": 188,
+        "valor": 0.05
+      },
+      {
+        "id": 136,
+        "name": "Robert Renan",
+        "pos": "ZAG",
+        "altura": 186,
+        "valor": 12.0
+      },
+      {
+        "id": 137,
+        "name": "Carlos Cuesta",
+        "pos": "ZAG",
+        "altura": 179,
+        "valor": 8.0
+      },
+      {
+        "id": 138,
+        "name": "Gabriel Pereira",
+        "pos": "ZAG",
+        "altura": 188,
+        "valor": 6.0
+      },
+      {
+        "id": 139,
+        "name": "Lucas Freitas",
+        "pos": "ZAG",
+        "altura": 186,
+        "valor": 4.0
+      },
+      {
+        "id": 140,
+        "name": "Alan Saldivia",
+        "pos": "ZAG",
+        "altura": 180,
+        "valor": 1.2
+      },
+      {
+        "id": 141,
+        "name": "Walace Falcão",
+        "pos": "ZAG",
+        "altura": 188
+      },
+      {
+        "id": 142,
+        "name": "Cuiabano",
+        "pos": "ZAG",
+        "altura": 179,
+        "valor": 12.0
+      },
+      {
+        "id": 143,
+        "name": "Lucas Piton",
+        "pos": "ZAG",
+        "altura": 175,
+        "valor": 6.0
+      },
+      {
+        "id": 144,
+        "name": "Riquelme",
+        "pos": "ZAG",
+        "altura": 173,
+        "valor": 0.7
+      },
+      {
+        "id": 145,
+        "name": "Paulinho",
+        "pos": "ZAG",
+        "altura": 183,
+        "valor": 0.6
+      },
+      {
+        "id": 146,
+        "name": "Paulo Henrique",
+        "pos": "ZAG",
+        "altura": 175,
+        "valor": 6.0
+      },
+      {
+        "id": 147,
+        "name": "José Luis Rodríguez",
+        "pos": "ZAG",
+        "altura": 183,
+        "valor": 2.0
+      },
+      {
+        "id": 148,
+        "name": "João Mutano",
+        "pos": "ZAG",
+        "altura": 170,
+        "valor": 0.5
+      },
+      {
+        "id": 149,
+        "name": "Santiago Sosa",
+        "pos": "MEI",
+        "altura": 182,
+        "valor": 8.0
+      },
+      {
+        "id": 150,
+        "name": "Cauan Barros",
+        "pos": "MEI",
+        "altura": 183,
+        "valor": 7.0
+      },
+      {
+        "id": 151,
+        "name": "Mateus Carvalho",
+        "pos": "MEI",
+        "altura": 184,
+        "valor": 1.2
+      },
+      {
+        "id": 152,
+        "name": "Thiago Mendes",
+        "pos": "MEI",
+        "altura": 177,
+        "valor": 1.0
+      },
+      {
+        "id": 153,
+        "name": "Jair",
+        "pos": "MEI",
+        "altura": 178,
+        "valor": 0.6
+      },
+      {
+        "id": 154,
+        "name": "Euder",
+        "pos": "MEI"
+      },
+      {
+        "id": 155,
+        "name": "Ramon Rique",
+        "pos": "MEI",
+        "altura": 180,
+        "valor": 5.0
+      },
+      {
+        "id": 156,
+        "name": "Tchê Tchê",
+        "pos": "MEI",
+        "altura": 175,
+        "valor": 0.8
+      },
+      {
+        "id": 157,
+        "name": "Alan Lescano",
+        "pos": "MEI",
+        "altura": 182,
+        "valor": 7.5
+      },
+      {
+        "id": 158,
+        "name": "Johan Rojas",
+        "pos": "MEI",
+        "altura": 179,
+        "valor": 3.8
+      },
+      {
+        "id": 159,
+        "name": "Guilherme Estrella",
+        "pos": "MEI",
+        "altura": 176,
+        "valor": 1.0
+      },
+      {
+        "id": 160,
+        "name": "Andrés Gómez",
+        "pos": "ATA",
+        "altura": 170,
+        "valor": 15.0
+      },
+      {
+        "id": 161,
+        "name": "David",
+        "pos": "ATA",
+        "altura": 179,
+        "valor": 1.5
+      },
+      {
+        "id": 162,
+        "name": "Nuno Moreira",
+        "pos": "ATA",
+        "altura": 175,
+        "valor": 7.0
+      },
+      {
+        "id": 163,
+        "name": "Marino Hinestroza",
+        "pos": "ATA",
+        "altura": 170,
+        "valor": 4.0
+      },
+      {
+        "id": 164,
+        "name": "Adson",
+        "pos": "ATA",
+        "altura": 171,
+        "valor": 2.5
+      },
+      {
+        "id": 165,
+        "name": "Loide Augusto",
+        "pos": "ATA",
+        "altura": 183,
+        "valor": 1.2
+      },
+      {
+        "id": 166,
+        "name": "Facundo Colidio",
+        "pos": "ATA",
+        "altura": 183,
+        "valor": 6.0
+      },
+      {
+        "id": 167,
+        "name": "Bruno Duarte",
+        "pos": "ATA",
+        "altura": 182,
+        "valor": 4.0
+      },
+      {
+        "id": 168,
+        "name": "Brenner",
+        "pos": "ATA",
+        "altura": 175,
+        "valor": 4.0
+      },
+      {
+        "id": 169,
+        "name": "Claudio Spinelli",
+        "pos": "ATA",
+        "altura": 180,
+        "valor": 3.0
+      }
+    ],
+    "Corinthians": [
+      {
+        "id": 170,
+        "name": "Hugo Souza",
+        "pos": "GK",
+        "altura": 199,
+        "valor": 12.0
+      },
+      {
+        "id": 171,
+        "name": "Kauê",
+        "pos": "GK",
+        "altura": 192,
+        "valor": 1.0
+      },
+      {
+        "id": 172,
+        "name": "Felipe Longo",
+        "pos": "GK",
+        "altura": 189,
+        "valor": 0.5
+      },
+      {
+        "id": 173,
+        "name": "João Pedro Tchoca",
+        "pos": "ZAG",
+        "altura": 192,
+        "valor": 4.0
+      },
+      {
+        "id": 174,
+        "name": "Iago Machado",
+        "pos": "ZAG",
+        "altura": 187,
+        "valor": 3.0
+      },
+      {
+        "id": 175,
+        "name": "André Ramalho",
+        "pos": "ZAG",
+        "altura": 182,
+        "valor": 0.6
+      },
+      {
+        "id": 176,
+        "name": "Gustavo Henrique",
+        "pos": "ZAG",
+        "altura": 194,
+        "valor": 0.6
+      },
+      {
+        "id": 177,
+        "name": "Gabriel Paulista",
+        "pos": "ZAG",
+        "altura": 185,
+        "valor": 0.5
+      },
+      {
+        "id": 178,
+        "name": "Renato Santos",
+        "pos": "ZAG",
+        "altura": 188
+      },
+      {
+        "id": 179,
+        "name": "Matheus Bidu",
+        "pos": "ZAG",
+        "altura": 172,
+        "valor": 8.0
+      },
+      {
+        "id": 180,
+        "name": "Hugo",
+        "pos": "ZAG",
+        "altura": 179,
+        "valor": 0.7
+      },
+      {
+        "id": 181,
+        "name": "Fabrizio Angileri",
+        "pos": "ZAG",
+        "altura": 185,
+        "valor": 0.4
+      },
+      {
+        "id": 182,
+        "name": "Matheuzinho",
+        "pos": "ZAG",
+        "altura": 171,
+        "valor": 10.0
+      },
+      {
+        "id": 183,
+        "name": "Pedro Milans",
+        "pos": "ZAG",
+        "altura": 171,
+        "valor": 1.5
+      },
+      {
+        "id": 184,
+        "name": "Léo Mana",
+        "pos": "ZAG",
+        "altura": 179,
+        "valor": 0.5
+      },
+      {
+        "id": 185,
+        "name": "Raniele",
+        "pos": "MEI",
+        "altura": 184,
+        "valor": 4.0
+      },
+      {
+        "id": 186,
+        "name": "Allan",
+        "pos": "MEI",
+        "altura": 172,
+        "valor": 2.0
+      },
+      {
+        "id": 187,
+        "name": "Charles",
+        "pos": "MEI",
+        "altura": 187,
+        "valor": 0.75
+      },
+      {
+        "id": 188,
+        "name": "Breno Bidon",
+        "pos": "MEI",
+        "altura": 178,
+        "valor": 25.0
+      },
+      {
+        "id": 189,
+        "name": "André",
+        "pos": "MEI",
+        "altura": 183,
+        "valor": 16.0
+      },
+      {
+        "id": 190,
+        "name": "Matheus Pereira",
+        "pos": "MEI",
+        "altura": 183,
+        "valor": 1.5
+      },
+      {
+        "id": 191,
+        "name": "Alex Santana",
+        "pos": "MEI",
+        "altura": 182,
+        "valor": 1.0
+      },
+      {
+        "id": 192,
+        "name": "André Carrillo",
+        "pos": "MEI",
+        "altura": 180,
+        "valor": 0.8
+      },
+      {
+        "id": 193,
+        "name": "Bahia",
+        "pos": "MEI",
+        "altura": 178
+      },
+      {
+        "id": 194,
+        "name": "Rodrigo Garro",
+        "pos": "MEI",
+        "altura": 174,
+        "valor": 12.0
+      },
+      {
+        "id": 195,
+        "name": "Jesse Lingard",
+        "pos": "MEI",
+        "altura": 174,
+        "valor": 1.5
+      },
+      {
+        "id": 196,
+        "name": "Zakaria Labyad",
+        "pos": "MEI",
+        "altura": 175,
+        "valor": 0.4
+      },
+      {
+        "id": 197,
+        "name": "Kayke",
+        "pos": "ATA",
+        "altura": 176,
+        "valor": 1.5
+      },
+      {
+        "id": 198,
+        "name": "Vitinho",
+        "pos": "ATA",
+        "altura": 180,
+        "valor": 0.7
+      },
+      {
+        "id": 199,
+        "name": "Kaio César",
+        "pos": "ATA",
+        "altura": 168,
+        "valor": 5.0
+      },
+      {
+        "id": 200,
+        "name": "Dieguinho",
+        "pos": "ATA",
+        "altura": 170,
+        "valor": 5.0
+      },
+      {
+        "id": 201,
+        "name": "Yuri Alberto",
+        "pos": "ATA",
+        "altura": 183,
+        "valor": 23.0
+      },
+      {
+        "id": 202,
+        "name": "Memphis Depay",
+        "pos": "ATA",
+        "altura": 178,
+        "valor": 6.0
+      },
+      {
+        "id": 203,
+        "name": "Gui Negão",
+        "pos": "ATA",
+        "altura": 177,
+        "valor": 6.0
+      },
+      {
+        "id": 204,
+        "name": "Pedro Raul",
+        "pos": "ATA",
+        "altura": 193,
+        "valor": 1.5
+      }
+    ],
+    "FLUMINENSE": [
+      {
+        "id": 205,
+        "name": "Vitor Eudes",
+        "pos": "GK",
+        "altura": 194,
+        "valor": 0.4
+      },
+      {
+        "id": 206,
+        "name": "Marcelo Pitaluga",
+        "pos": "GK",
+        "altura": 193,
+        "valor": 0.2
+      },
+      {
+        "id": 207,
+        "name": "Fábio",
+        "pos": "GK",
+        "altura": 188,
+        "valor": 0.075
+      },
+      {
+        "id": 208,
+        "name": "Juan Pablo Freytes",
+        "pos": "ZAG",
+        "altura": 182,
+        "valor": 5.0
+      },
+      {
+        "id": 209,
+        "name": "Julián Millán",
+        "pos": "ZAG",
+        "altura": 187,
+        "valor": 4.0
+      },
+      {
+        "id": 210,
+        "name": "Ignácio",
+        "pos": "ZAG",
+        "altura": 190,
+        "valor": 3.5
+      },
+      {
+        "id": 211,
+        "name": "Jemmes",
+        "pos": "ZAG",
+        "altura": 187,
+        "valor": 3.0
+      },
+      {
+        "id": 212,
+        "name": "Igor Rabello",
+        "pos": "ZAG",
+        "altura": 190,
+        "valor": 1.4
+      },
+      {
+        "id": 213,
+        "name": "Thiago Silva",
+        "pos": "ZAG",
+        "altura": 181,
+        "valor": 0.5
+      },
+      {
+        "id": 214,
+        "name": "Guilherme Arana",
+        "pos": "ZAG",
+        "altura": 176,
+        "valor": 6.0
+      },
+      {
+        "id": 215,
+        "name": "Renê",
+        "pos": "ZAG",
+        "altura": 174,
+        "valor": 0.4
+      },
+      {
+        "id": 216,
+        "name": "Léo Jance",
+        "pos": "ZAG",
+        "altura": 175
+      },
+      {
+        "id": 217,
+        "name": "Guga",
+        "pos": "ZAG",
+        "altura": 173,
+        "valor": 2.0
+      },
+      {
+        "id": 218,
+        "name": "Julio Fidelis",
+        "pos": "ZAG",
+        "altura": 179,
+        "valor": 0.5
+      },
+      {
+        "id": 219,
+        "name": "Jhonny",
+        "pos": "ZAG",
+        "altura": 179,
+        "valor": 0.35
+      },
+      {
+        "id": 220,
+        "name": "Samuel Xavier",
+        "pos": "ZAG",
+        "altura": 166,
+        "valor": 0.2
+      },
+      {
+        "id": 221,
+        "name": "Martinelli",
+        "pos": "MEI",
+        "altura": 176,
+        "valor": 18.0
+      },
+      {
+        "id": 222,
+        "name": "Otávio",
+        "pos": "MEI",
+        "altura": 173,
+        "valor": 1.0
+      },
+      {
+        "id": 223,
+        "name": "Luis Fernando",
+        "pos": "MEI"
+      },
+      {
+        "id": 224,
+        "name": "Hércules",
+        "pos": "MEI",
+        "altura": 178,
+        "valor": 15.0
+      },
+      {
+        "id": 225,
+        "name": "Nonato",
+        "pos": "MEI",
+        "altura": 175,
+        "valor": 2.0
+      },
+      {
+        "id": 226,
+        "name": "Alisson",
+        "pos": "MEI",
+        "altura": 174,
+        "valor": 0.8
+      },
+      {
+        "id": 227,
+        "name": "Luciano Acosta",
+        "pos": "MEI",
+        "altura": 160,
+        "valor": 5.0
+      },
+      {
+        "id": 228,
+        "name": "Ganso",
+        "pos": "MEI",
+        "altura": 184,
+        "valor": 0.3
+      },
+      {
+        "id": 229,
+        "name": "Yago Ferreira",
+        "pos": "MEI",
+        "altura": 175
+      },
+      {
+        "id": 230,
+        "name": "Jefferson Savarino",
+        "pos": "ATA",
+        "altura": 168,
+        "valor": 8.0
+      },
+      {
+        "id": 231,
+        "name": "Yeferson Soteldo",
+        "pos": "ATA",
+        "altura": 160,
+        "valor": 3.0
+      },
+      {
+        "id": 232,
+        "name": "Wesley Natã",
+        "pos": "ATA",
+        "altura": 173,
+        "valor": 1.0
+      },
+      {
+        "id": 233,
+        "name": "Matheus Reis",
+        "pos": "ATA",
+        "altura": 180
+      },
+      {
+        "id": 234,
+        "name": "Agustín Canobbio",
+        "pos": "ATA",
+        "altura": 176,
+        "valor": 9.0
+      },
+      {
+        "id": 235,
+        "name": "Riquelme",
+        "pos": "ATA",
+        "altura": 175,
+        "valor": 6.0
+      },
+      {
+        "id": 236,
+        "name": "Kevin Serna",
+        "pos": "ATA",
+        "altura": 182,
+        "valor": 5.0
+      },
+      {
+        "id": 237,
+        "name": "John Kennedy",
+        "pos": "ATA",
+        "altura": 173,
+        "valor": 12.0
+      },
+      {
+        "id": 238,
+        "name": "Rodrigo Castillo",
+        "pos": "ATA",
+        "altura": 187,
+        "valor": 6.0
+      },
+      {
+        "id": 239,
+        "name": "Hulk",
+        "pos": "ATA",
+        "altura": 180,
+        "valor": 1.0
+      },
+      {
+        "id": 240,
+        "name": "Germán Cano",
+        "pos": "ATA",
+        "altura": 176,
+        "valor": 0.5
+      }
+    ]
+  }
+}
