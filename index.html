@@ -285,7 +285,7 @@ league:'europa',busy:false,importText:'',loadTimer:null,advanced:{},selectedThem
 
 let EURO=null;
 let BRASIL=null;
-let audioCtx=null,lastAnnouncedRound=null,confettiRoomCode=null;
+let audioCtx=null,lastAnnouncedRound=null,confettiGameId=null;
 
 function soundEnabled(){return lsGet('dc_sound')!=='off'}
 
@@ -452,6 +452,38 @@ const activeIds=r=>Object.keys(r.players||{}).filter(u=>!(r.left&&r.left[u]));
 const activePlayers=r=>activeIds(r).map(u=>[u,r.players[u]]);
 const hostOf=r=>(r.left&&r.left[r.hostId])?(activeIds(r)[0]||r.hostId):r.hostId;
 
+function rankedGameRows(r,st){
+const t=themeOf(r.theme);
+return Object.entries(r.players||{})
+.filter(([id])=>!(r.left&&r.left[id])&&st.valid.some(v=>v.uid===id))
+.map(([id,p])=>{
+const f=st.filled[id]||{};
+const vals=SLOTS.map(slot=>f[slot]?f[slot].player[t.stat]:null);
+return {id,name:p.name,f,total:vals.reduce((a,b)=>a+(b||0),0),n:vals.filter(v=>v!==null).length};
+})
+.sort((a,b)=>t.dir===1?b.total-a.total:(a.n<6?1:0)-(b.n<6?1:0)||a.total-b.total);
+}
+
+function roomScoreRows(r){
+const wins=Object.values(r.gameWinners||{});
+const totals={};
+for(const uid of wins)totals[uid]=(totals[uid]||0)+1;
+return Object.entries(r.players||{}).map(([id,p])=>({id,name:p.name,points:totals[id]||0}))
+.sort((a,b)=>b.points-a.points||a.name.localeCompare(b.name,'pt-BR'));
+}
+
+function scoreboardHtml(r){
+const rows=roomScoreRows(r);
+return `
+<div class="card">
+<div class="row between"><h3>🏆 Placar da sala</h3><span class="chip">${Object.keys(r.gameWinners||{}).length} ${Object.keys(r.gameWinners||{}).length===1?'vitória registrada':'vitórias registradas'}</span></div>
+<ul class="list">
+${rows.map((x,i)=>`<li><span>${i+1}. ${esc(x.name)}</span><strong class="big">${x.points} ${x.points===1?'ponto':'pontos'}</strong></li>`).join('')}
+</ul>
+<p class="small muted">Cada vitória vale 1 ponto. O placar é acumulado e não zera nas revanches.</p>
+</div>`;
+}
+
 const roundComplete=(st,r)=>{
 const uids=activeIds(S.room);
 return uids.length>0&&uids.every(u=>st.valid.some(v=>v.uid===u&&v.round===r));
@@ -614,7 +646,15 @@ render();
 },10000);
 
 S.unsubRoom=S.db.doc('rooms/'+code).onSnapshot(s=>{
-S.room=s.exists?s.data():null;
+const incomingRoom=s.exists?s.data():null;
+const previousGameId=S.room&&S.room.gameId;
+if(incomingRoom&&incomingRoom.gameId&&incomingRoom.gameId!==previousGameId){
+S.advanced={};
+lastAnnouncedRound=null;
+S.sel=null;
+S.draft='';
+}
+S.room=incomingRoom;
 if(!s.exists){
 S.err='Sala não encontrada.';
 }else{
@@ -741,6 +781,10 @@ return render();
 }
 
 const order=shuffle(names);
+S.advanced={};
+S.sel=null;
+S.draft='';
+lastAnnouncedRound=null;
 const selected=(S.room.themes||SELECTABLE_THEME_IDS).filter(id=>SELECTABLE_THEME_IDS.includes(id));
 const tm=dataset()._temas;
 const pool=THEMES.filter(t=>selected.includes(t.id)&&(!tm||tm.includes(t.id)));
@@ -801,7 +845,20 @@ if(S.advanced[rd]||!roundComplete(st,rd))return;
 S.advanced[rd]=true;
 
 setTimeout(()=>{
-const upd=rd>=5?{status:'finished'}:{round:rd+1};
+if(!S.room||S.room.status!=='playing'||S.room.gameId!==r.gameId||S.room.round!==rd)return;
+let upd;
+if(rd>=5){
+const rows=rankedGameRows(r,st);
+const winner=rows[0]&&rows[0].id;
+const gameKey=r.gameId||('legacy-'+r.code+'-'+(r.createdAt||0));
+const gameWinners={...(r.gameWinners||{})};
+// A chave por partida torna o registro idempotente: reprocessar o fim
+// da mesma partida não soma um segundo ponto.
+if(winner)gameWinners[gameKey]=winner;
+upd={status:'finished',gameWinners};
+}else{
+upd={round:rd+1};
+}
 S.db.doc('rooms/'+S.code).update(upd).catch(()=>{
 S.advanced[rd]=false;
 });
@@ -869,6 +926,10 @@ async function prepareRematch(){
     return render();
   }
   try{
+    S.advanced={};
+    S.sel=null;
+    S.draft='';
+    lastAnnouncedRound=null;
     await S.db.doc('rooms/'+S.code).update({
       status:'lobby',
       round:0,
@@ -980,6 +1041,8 @@ return `
 <p class="muted small">${esc(LEAGUES[r.league])}${r.datasetJson?' · dados importados':(r.league==='europa'?' · dados do Transfermarkt (transfermarkt-datasets, CC0), até jul/2026':' · dados fictícios de demonstração')}</p>
 ${r.league==='europa'&&!r.datasetJson&&!EURO?'<p class="err">Os dados reais da Europa não carregaram neste aparelho. Confira se europa.json ou europa (1).json está publicado junto com o jogo.</p>':''}
 </div>
+
+${scoreboardHtml(r)}
 
 ${S.err?`<p class="err">${esc(S.err)}</p>`:''}
 
@@ -1115,6 +1178,8 @@ return `
 <button class="sound-toggle" data-act="sound" aria-pressed="${soundEnabled()}">${soundEnabled()?'🔊 Sons ligados':'🔇 Sons desligados'}</button>
 </div>
 
+${scoreboardHtml(r)}
+
 ${themeChip()}
 
 <div>
@@ -1147,32 +1212,16 @@ ${past.length?`
 /* ---------- Resultado ---------- */
 function viewFinished(){
 const r=S.room,t=themeOf(r.theme),st=resolve();
-
-const rows=Object.entries(r.players||{})
-.filter(([id])=>!(r.left&&r.left[id])&&st.valid.some(v=>v.uid===id))
-.map(([id,p])=>{
-const f=st.filled[id]||{};
-const vals=SLOTS.map(s=>f[s]?f[s].player[t.stat]:null);
-const total=vals.reduce((a,b)=>a+(b||0),0);
-
-return {
-id,
-name:p.name,
-f,
-total,
-n:vals.filter(v=>v!==null).length
-};
-})
-.sort((a,b)=>t.dir===1
-?b.total-a.total
-:(a.n<6?1:0)-(b.n<6?1:0)||a.total-b.total);
+const rows=rankedGameRows(r,st);
 
 const host=hostOf(r)===S.uid;
+S.isWinner=!!(rows.length&&rows[0].id===S.uid);
 return `
 <div class="row between">
 <span class="chip">Sala ${esc(r.code)}</span>
 <span class="chip ok">Resultado salvo</span>
 </div>
+${scoreboardHtml(r)}
 <div class="winner-heading">
 <p class="label">Fim de jogo</p>
 <h2>🏆 ${esc(rows[0]?rows[0].name:'')} venceu!</h2>
@@ -1238,8 +1287,9 @@ $app.innerHTML=viewLobby();
 $app.innerHTML=viewGame();
 }else{
 $app.innerHTML=viewFinished();
-if(confettiRoomCode!==S.code){
-confettiRoomCode=S.code;
+const finishedGameId=S.room.gameId||S.code;
+if(S.isWinner&&confettiGameId!==finishedGameId){
+confettiGameId=finishedGameId;
 launchWinnerConfetti();
 }
 }
@@ -1363,6 +1413,7 @@ S.code=null;
 S.room=null;
 S.picks=[];
 lastAnnouncedRound=null;
+S.isWinner=false;
 S.err='';
 S.sel=null;
 S.draft='';
