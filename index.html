@@ -1,23 +1,24 @@
+
 <!doctype html>
-<html lang="pt-BR"><head>
+<html lang="pt-BR">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Duelo de Craques</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Inter:wght@400;500;600&display=swap">
+
 <style>
 html,body{margin:0}
-/* Layout: single mobile column. Home -> lobby -> pitch (1-2-2-1) with one drawn club per round -> ranking. Dark night-match look by choice. */
 :root{
-  --bg:#0e1822; --surface:#162536; --surface-2:#1d3248; --line:#2b445c;
-  --chalk:#f1eee4; --muted:#93a6b8; --accent:#ff7a3d; --accent-ink:#1a0d05;
-  --pitch-a:#1b6a52; --pitch-b:#1f7559; --good:#5fd39a; --bad:#ff6b6b;
-  --display:"Bricolage Grotesque","Arial Black",system-ui,sans-serif;
-  --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
-  color-scheme:dark;
+--bg:#0e1822;--surface:#162536;--surface-2:#1d3248;--line:#2b445c;
+--chalk:#f1eee4;--muted:#93a6b8;--accent:#ff7a3d;--accent-ink:#1a0d05;
+--pitch-a:#1b6a52;--pitch-b:#1f7559;--good:#5fd39a;--bad:#ff6b6b;
+--display:"Bricolage Grotesque","Arial Black",system-ui,sans-serif;
+--body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+color-scheme:dark
 }
 *{box-sizing:border-box}
-body{background:var(--bg);color:var(--chalk);font-family:var(--body);font-size:15px;line-height:1.45;
-  padding-block:20px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+body{background:var(--bg);color:var(--chalk);font-family:var(--body);font-size:15px;line-height:1.45;padding-block:20px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 #app{max-width:920px;margin:0 auto;display:flex;flex-direction:column;gap:16px;min-width:0}
 h1,h2,h3{font-family:var(--display);margin:0;line-height:1.05;text-wrap:balance}
 h1{font-size:clamp(2.5rem,5vw,4rem);font-weight:800;letter-spacing:-.02em}
@@ -41,7 +42,6 @@ button:disabled{opacity:.45;cursor:default}
 .chip{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:99px;background:var(--surface-2);border:1px solid var(--line);font-size:.8rem;font-weight:600}
 .chip.ok{border-color:var(--good);color:var(--good)}
 .chip.theme{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
-/* Tema em destaque: identidade de transmissão esportiva */
 .theme-stage{position:relative;overflow:hidden;padding:clamp(18px,3vw,30px);border:1px solid #ff9b68;border-radius:20px;background:radial-gradient(ellipse at 90% 0%,#ff7a3d35,transparent 48%),linear-gradient(120deg,#24394c,#142434 65%,#101b27);box-shadow:0 14px 38px #0005,inset 0 1px #ffffff18;display:flex;align-items:center;justify-content:space-between;gap:18px;isolation:isolate}
 .theme-stage:before{content:"";position:absolute;z-index:-1;width:220px;height:220px;border:1px solid #ff9b6844;border-radius:50%;right:-45px;top:-100px;box-shadow:0 0 0 22px #ff9b6810,0 0 0 48px #ff9b6809}
 .theme-kicker{font-size:.72rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#ffb18b}
@@ -65,8 +65,7 @@ button.primary:not(:disabled):hover{filter:brightness(1.08);box-shadow:0 5px 18p
 .club-crest.small{width:34px;height:34px}
 .club-name{display:flex;align-items:center;gap:10px;min-width:0}
 @media(min-width:700px){.card{padding:22px;border-radius:18px}#app{gap:20px}.pitch{padding:24px 16px;gap:18px}.slot{width:clamp(110px,15vw,150px);min-height:88px;font-size:.9rem}.line{gap:18px}}
-.pitch{border-radius:14px;padding:14px 8px;display:flex;flex-direction:column;gap:10px;border:2px solid #e8f3ea55;
-  background:repeating-linear-gradient(180deg,var(--pitch-a) 0 44px,var(--pitch-b) 44px 88px);position:relative}
+.pitch{border-radius:14px;padding:14px 8px;display:flex;flex-direction:column;gap:10px;border:2px solid #e8f3ea55;background:repeating-linear-gradient(180deg,var(--pitch-a) 0 44px,var(--pitch-b) 44px 88px);position:relative}
 .pitch::before{content:"";position:absolute;left:8px;right:8px;top:50%;height:2px;background:#e8f3ea55}
 .line{display:flex;justify-content:center;gap:10px;position:relative}
 .slot{width:104px;min-height:64px;padding:8px 6px;border-radius:12px;background:#0e1822cc;border:2px dashed #e8f3ea88;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;font-size:.78rem;line-height:1.15;min-width:0;overflow-wrap:anywhere}
@@ -81,29 +80,37 @@ button.primary:not(:disabled):hover{filter:brightness(1.08);box-shadow:0 5px 18p
 .win{border-color:var(--accent)!important}
 .big{font-family:var(--display);font-weight:800;font-size:1.4rem;color:var(--accent);white-space:nowrap}
 details summary{cursor:pointer;color:var(--muted);font-size:.85rem}
-@media (prefers-reduced-motion:no-preference){.slot{transition:border-color .15s,background .15s}}
+@media(prefers-reduced-motion:no-preference){.slot{transition:border-color .15s,background .15s}}
 </style>
-</head><body>
+</head>
 
+<body>
 <div id="app"><p class="muted">Carregando…</p></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="supabase-config.js"></script>
+
 <script>
 /* ---------- Temas ---------- */
 const THEMES=[
- {id:'gols',label:'Mais gols',stat:'gols',dir:1,unit:'gols'},
- {id:'assist',label:'Mais assistências',stat:'assist',dir:1,unit:'assist.'},
- {id:'verm',label:'Mais cartões vermelhos',stat:'verm',dir:1,unit:'verm.'},
- {id:'amar',label:'Mais cartões amarelos',stat:'amar',dir:1,unit:'amar.'},
- {id:'valorMais',label:'Mais valioso',stat:'valor',dir:1,unit:'M€'},
- {id:'valorMenos',label:'Menos valioso',stat:'valor',dir:-1,unit:'M€'},
- {id:'alto',label:'Mais alto',stat:'altura',dir:1,unit:'cm'},
- {id:'baixo',label:'Mais baixo',stat:'altura',dir:-1,unit:'cm'},
- {id:'pique',label:'Maior pique',stat:'pique',dir:1,unit:'km/h'},
- {id:'transf',label:'Maior valor de transferência',stat:'transf',dir:1,unit:'M€'}
+{id:'gols',label:'Mais gols',stat:'gols',dir:1,unit:'gols'},
+{id:'assist',label:'Mais assistências',stat:'assist',dir:1,unit:'assist.'},
+{id:'verm',label:'Mais cartões vermelhos',stat:'verm',dir:1,unit:'verm.'},
+{id:'amar',label:'Mais cartões amarelos',stat:'amar',dir:1,unit:'amar.'},
+{id:'valorMais',label:'Mais valioso',stat:'valor',dir:1,unit:'M€'},
+{id:'valorMenos',label:'Menos valioso',stat:'valor',dir:-1,unit:'M€'},
+{id:'alto',label:'Mais alto',stat:'altura',dir:1,unit:'cm'},
+{id:'baixo',label:'Mais baixo',stat:'altura',dir:-1,unit:'cm'},
+{id:'pique',label:'Maior pique',stat:'pique',dir:1,unit:'km/h'},
+{id:'transf',label:'Maior valor de transferência',stat:'transf',dir:1,unit:'M€'}
 ];
-const LEAGUES={europa:'Europa: clubes tradicionais',brasil:'Brasil',selecoes:'Seleções tradicionais'};
+
+const LEAGUES={
+europa:'Europa: clubes tradicionais',
+brasil:'Brasil',
+selecoes:'Seleções tradicionais'
+};
+
 const SLOTS=['ATA','MEI1','MEI2','ZAG1','ZAG2','GK'];
 const SLOT_LINES=[['ATA'],['MEI1','MEI2'],['ZAG1','ZAG2'],['GK']];
 const POS_NAME={GK:'Goleiro',ZAG:'Zagueiro',MEI:'Meia',ATA:'Atacante'};
@@ -111,453 +118,1134 @@ const slotPos=s=>s.replace(/\d/,'');
 const MAX_SKIPS=3;
 const inviteUrl=c=>location.origin+location.pathname+'#sala-'+c;
 const hashCode=()=>{const m=(location.hash||'').match(/^#sala-([A-Za-z]{5})$/);return m?m[1].toUpperCase():''};
-/* Chave única do jogador: usa "id" quando existir (jogador listado em vários clubes). */
 const pkey=pl=>pl.id!==undefined?'id:'+pl.id:'n:'+norm(pl.name);
 
-/* ---------- Dados de DEMONSTRAÇÃO (fictícios) ---------- */
-function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
-function buildDemo(){
-  const T={europa:['Real Montanha','Union Bergsee','Atlético Ribeira','Sporting Alvorada','FC Nordhaven','Calcio Vittoria','Olympique Rochelle','Dinamo Estrela'],
-    brasil:['Corsários FC','Tupã EC','Araguaia SC','Guanabara AC','Pampa FC','Sertão United','Recife Leões','Mineiro Atlético'],
-    selecoes:['Terra Verde','Ilhas Prata','Vale do Sol','Costa Azul','Norlândia','Altiplano','Mar Vermelho','Estepe']};
-  const F=['Lucas','Mateus','Rafael','Tiago','Bruno','Diego','Henrique','Caio','Felipe','André','Marco','Pedro','Luís','João','Gabriel','Erik','Nico','Omar','Sami','Yuri'];
-  const L=['Alvarenga','Beltrão','Cardoso','Duarte','Esteves','Furtado','Guedes','Holanda','Ibarra','Junqueira','Keller','Lacerda','Moreira','Nogueira','Orlov','Pacheco','Quintana','Rangel','Sampaio','Tavares','Uchoa','Vilela','Weber','Xavier','Zanetti'];
-  const POS=['GK','ZAG','ZAG','ZAG','MEI','MEI','MEI','ATA','ATA','ATA'];
-  const R={gols:{GK:[0,0],ZAG:[0,5],MEI:[2,12],ATA:[8,30]},assist:{GK:[0,1],ZAG:[0,4],MEI:[4,15],ATA:[3,10]},
-    h:{GK:[186,198],ZAG:[180,194],MEI:[169,184],ATA:[170,192]}};
-  let c=0;const out={};
-  for(const lg in T){out[lg]={};for(const t of T[lg]){out[lg][t]=POS.map(pos=>{
-    const r=rng(c*97+13),ri=(a,b)=>Math.round(a+r()*(b-a));
-    const valor=ri(1,90);
-    const p={name:F[c%20]+' '+L[(c*7+Math.floor(c/100)*3)%25],pos,
-      gols:ri(...R.gols[pos]),assist:ri(...R.assist[pos]),verm:r()<.2?ri(1,2):0,amar:ri(0,12),
-      valor,altura:ri(...R.h[pos]),pique:+(28+r()*8).toFixed(1),transf:Math.round(valor*(0.6+r()*0.9))};
-    c++;return p;});}}
-  return out;
+/* ---------- Demonstração ---------- */
+function rng(a){
+return function(){
+a|=0;a=a+0x6D2B79F5|0;
+let t=Math.imul(a^a>>>15,1|a);
+t=t+Math.imul(t^t>>>7,61|t)^t;
+return((t^t>>>14)>>>0)/4294967296
 }
+}
+
+function buildDemo(){
+const T={
+europa:['Real Montanha','Union Bergsee','Atlético Ribeira','Sporting Alvorada','FC Nordhaven','Calcio Vittoria','Olympique Rochelle','Dinamo Estrela'],
+brasil:['Corsários FC','Tupã EC','Araguaia SC','Guanabara AC','Pampa FC','Sertão United','Recife Leões','Mineiro Atlético'],
+selecoes:['Terra Verde','Ilhas Prata','Vale do Sol','Costa Azul','Norlândia','Altiplano','Mar Vermelho','Estepe']
+};
+
+const F=['Lucas','Mateus','Rafael','Tiago','Bruno','Diego','Henrique','Caio','Felipe','André','Marco','Pedro','Luís','João','Gabriel','Erik','Nico','Omar','Sami','Yuri'];
+const L=['Alvarenga','Beltrão','Cardoso','Duarte','Esteves','Furtado','Guedes','Holanda','Ibarra','Junqueira','Keller','Lacerda','Moreira','Nogueira','Orlov','Pacheco','Quintana','Rangel','Sampaio','Tavares','Uchoa','Vilela','Weber','Xavier','Zanetti'];
+
+const POS=['GK','ZAG','ZAG','ZAG','MEI','MEI','MEI','ATA','ATA','ATA'];
+
+const R={
+gols:{GK:[0,0],ZAG:[0,5],MEI:[2,12],ATA:[8,30]},
+assist:{GK:[0,1],ZAG:[0,4],MEI:[4,15],ATA:[3,10]},
+h:{GK:[186,198],ZAG:[180,194],MEI:[169,184],ATA:[170,192]}
+};
+
+let c=0;
+const out={};
+
+for(const lg in T){
+out[lg]={};
+for(const team of T[lg]){
+out[lg][team]=POS.map(pos=>{
+const r=rng(c*97+13);
+const ri=(a,b)=>Math.round(a+r()*(b-a));
+const valor=ri(1,90);
+
+const p={
+name:F[c%20]+' '+L[(c*7+Math.floor(c/100)*3)%25],
+pos,
+gols:ri(...R.gols[pos]),
+assist:ri(...R.assist[pos]),
+verm:r()<.2?ri(1,2):0,
+amar:ri(0,12),
+valor,
+altura:ri(...R.h[pos]),
+pique:+(28+r()*8).toFixed(1),
+transf:Math.round(valor*(0.6+r()*0.9))
+};
+c++;
+return p;
+});
+}
+}
+return out;
+}
+
 const DEMO=buildDemo();
 
-/* ---------- Escudos dos clubes ---------- */
+/* ---------- Escudos ---------- */
 const ESCUDOS_CLUBES={
-  "Real Madrid":"https://upload.wikimedia.org/wikipedia/en/5/56/Real_Madrid_CF.svg",
-  "Barcelona":"https://upload.wikimedia.org/wikipedia/en/4/47/FC_Barcelona_%28crest%29.svg",
-  "Atlético":"https://upload.wikimedia.org/wikipedia/en/f/f4/Atletico_Madrid_2017_logo.svg",
-  "Man United":"https://upload.wikimedia.org/wikipedia/en/7/7a/Manchester_United_FC_crest.svg",
-  "Man City":"https://upload.wikimedia.org/wikipedia/en/e/eb/Manchester_City_FC_badge.svg",
-  "Liverpool":"https://upload.wikimedia.org/wikipedia/en/0/0c/Liverpool_FC.svg",
-  "Arsenal":"https://upload.wikimedia.org/wikipedia/en/5/53/Arsenal_FC.svg",
-  "Chelsea":"https://upload.wikimedia.org/wikipedia/en/c/cc/Chelsea_FC.svg",
-  "Bayern":"https://upload.wikimedia.org/wikipedia/commons/1/1b/FC_Bayern_M%C3%BCnchen_logo_%282017%29.svg",
-  "Dortmund":"https://upload.wikimedia.org/wikipedia/commons/6/67/Borussia_Dortmund_logo.svg",
-  "Juventus":"https://upload.wikimedia.org/wikipedia/commons/b/bc/Juventus_FC_2017_icon_%28black%29.svg",
-  "Inter":"https://upload.wikimedia.org/wikipedia/commons/0/05/FC_Internazionale_Milano_2021.svg",
-  "Milan":"https://upload.wikimedia.org/wikipedia/commons/d/d0/Logo_of_AC_Milan.svg",
-  "PSG":"https://upload.wikimedia.org/wikipedia/en/a/a7/Paris_Saint-Germain_F.C..svg",
-  "Benfica":"https://upload.wikimedia.org/wikipedia/en/a/a2/SL_Benfica_logo.svg",
-  "Porto":"https://upload.wikimedia.org/wikipedia/en/f/f1/FC_Porto.svg",
-  "Ajax":"https://upload.wikimedia.org/wikipedia/en/7/79/Ajax_Amsterdam.svg"
+"Real Madrid":"https://upload.wikimedia.org/wikipedia/en/5/56/Real_Madrid_CF.svg",
+"Barcelona":"https://upload.wikimedia.org/wikipedia/en/4/47/FC_Barcelona_%28crest%29.svg",
+"Atlético":"https://upload.wikimedia.org/wikipedia/en/f/f4/Atletico_Madrid_2017_logo.svg",
+"Man United":"https://upload.wikimedia.org/wikipedia/en/7/7a/Manchester_United_FC_crest.svg",
+"Man City":"https://upload.wikimedia.org/wikipedia/en/e/eb/Manchester_City_FC_badge.svg",
+"Liverpool":"https://upload.wikimedia.org/wikipedia/en/0/0c/Liverpool_FC.svg",
+"Arsenal":"https://upload.wikimedia.org/wikipedia/en/5/53/Arsenal_FC.svg",
+"Chelsea":"https://upload.wikimedia.org/wikipedia/en/c/cc/Chelsea_FC.svg",
+"Bayern":"https://upload.wikimedia.org/wikipedia/commons/1/1b/FC_Bayern_M%C3%BCnchen_logo_%282017%29.svg",
+"Dortmund":"https://upload.wikimedia.org/wikipedia/commons/6/67/Borussia_Dortmund_logo.svg",
+"Juventus":"https://upload.wikimedia.org/wikipedia/commons/b/bc/Juventus_FC_2017_icon_%28black%29.svg",
+"Inter":"https://upload.wikimedia.org/wikipedia/commons/0/05/FC_Internazionale_Milano_2021.svg",
+"Milan":"https://upload.wikimedia.org/wikipedia/commons/d/d0/Logo_of_AC_Milan.svg",
+"PSG":"https://upload.wikimedia.org/wikipedia/en/a/a7/Paris_Saint-Germain_F.C..svg",
+"Benfica":"https://upload.wikimedia.org/wikipedia/en/a/a2/SL_Benfica_logo.svg",
+"Porto":"https://upload.wikimedia.org/wikipedia/en/f/f1/FC_Porto.svg",
+"Ajax":"https://upload.wikimedia.org/wikipedia/en/7/79/Ajax_Amsterdam.svg"
 };
-const CLUB_ALIASES={'real madrid':['real madrid'],'barcelona':['barcelona','barca','barça','fc barcelona'],'atletico':['atletico madrid','atletico'],'man united':['manchester united','man united','united'],'man city':['manchester city','man city','city'],'bayern':['bayern munich','bayern munchen','fc bayern'],'dortmund':['borussia dortmund','dortmund'],'inter':['inter milan','internazionale','inter'],'milan':['ac milan','milan'],'psg':['paris saint germain','paris saint-germain','psg'],'porto':['fc porto','porto'],'ajax':['ajax amsterdam','ajax']};
-function crestUrl(team){const n=norm(team);for(const [club,url] of Object.entries(ESCUDOS_CLUBES)){const aliases=CLUB_ALIASES[norm(club)]||[norm(club)];if(aliases.includes(n)||n===norm(club)||aliases.some(a=>n.includes(a)&&a.length>5))return url;}return '';}
-function crestHtml(team,small=false){const url=crestUrl(team);return url?<img class="club-crest ${small?'small':''}" src="${url}" alt="Escudo ${esc(team)}" loading="lazy" onerror="this.style.display='none'">:''}
+
+const CLUB_ALIASES={
+'real madrid':['real madrid'],
+'barcelona':['barcelona','barca','barça','fc barcelona'],
+'atletico':['atletico madrid','atletico'],
+'man united':['manchester united','man united','united'],
+'man city':['manchester city','man city','city'],
+'bayern':['bayern munich','bayern munchen','fc bayern'],
+'dortmund':['borussia dortmund','dortmund'],
+'inter':['inter milan','internazionale','inter'],
+'milan':['ac milan','milan'],
+'psg':['paris saint germain','paris saint-germain','psg'],
+'porto':['fc porto','porto'],
+'ajax':['ajax amsterdam','ajax']
+};
+
+function crestUrl(team){
+const n=norm(team);
+for(const [club,url] of Object.entries(ESCUDOS_CLUBES)){
+const aliases=CLUB_ALIASES[norm(club)]||[norm(club)];
+if(aliases.includes(n)||n===norm(club)||aliases.some(a=>n.includes(a)&&a.length>5))return url;
+}
+return '';
+}
+
+/* CORRIGIDO: HTML como template string */
+function crestHtml(team,small=false){
+const url=crestUrl(team);
+return url
+? `<img class="club-crest ${small?'small':''}" src="${esc(url)}" alt="Escudo ${esc(team)}" loading="lazy" onerror="this.style.display='none'">`
+: '';
+}
 
 /* ---------- Utilidades ---------- */
 const $app=document.getElementById('app');
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const norm=s=>String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
-const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({
+'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+}[c]));
+
+const norm=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
+
+const shuffle=a=>{
+a=a.slice();
+for(let i=a.length-1;i>0;i--){
+const j=Math.floor(Math.random()*(i+1));
+[a[i],a[j]]=[a[j],a[i]];
+}
+return a;
+};
+
 const themeOf=id=>THEMES.find(t=>t.id===id);
 const fmt=(v,t)=>(Number.isInteger(v)?v:v.toFixed(1))+' '+t.unit;
+
 const lsGet=k=>{try{return localStorage.getItem(k)||''}catch(e){return ''}};
 const lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 
 /* ---------- Estado ---------- */
-const S={db:null,uid:null,name:lsGet('dc_name'),code:null,room:null,picks:[],unsubRoom:null,unsubPicks:null,
-  err:'',info:'',sel:null,draft:'',league:'europa',busy:false,importText:'',loadTimer:null,advanced:{}};
+const S={
+db:null,uid:null,name:lsGet('dc_name'),code:null,room:null,picks:[],
+unsubRoom:null,unsubPicks:null,err:'',info:'',sel:null,draft:'',
+league:'europa',busy:false,importText:'',loadTimer:null,advanced:{}
+};
 
-let EURO=null; /* europa.json: dados reais (transfermarkt-datasets, CC0) */
+let EURO=null;
 let audioCtx=null,lastAnnouncedRound=null;
+
 function soundEnabled(){return lsGet('dc_sound')!=='off'}
-function toggleSound(){lsSet('dc_sound',soundEnabled()?'off':'on');render()}
-function playFx(kind='tap'){if(!soundEnabled())return;try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;audioCtx=audioCtx||new AC();if(audioCtx.state==='suspended')audioCtx.resume();const now=audioCtx.currentTime;const notes=kind==='round'?[523,659,784]:kind==='success'?[660,880]:kind==='error'?[220,165]:[440];notes.forEach((hz,i)=>{const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=kind==='round'?'triangle':'sine';o.frequency.setValueAtTime(hz,now+i*.105);g.gain.setValueAtTime(.0001,now+i*.105);g.gain.exponentialRampToValueAtTime(.075,now+i*.105+.018);g.gain.exponentialRampToValueAtTime(.0001,now+i*.105+.16);o.connect(g);g.connect(audioCtx.destination);o.start(now+i*.105);o.stop(now+i*.105+.18)})}catch(e){}}
-function dataset(){
-  if(S.room&&S.room.datasetJson){try{return JSON.parse(S.room.datasetJson)}catch(e){}}
-  if(S.room&&S.room.real==='europa'&&EURO)return EURO;
-  return DEMO;
-}
-function teamPlayers(team){
-  const d=dataset()[S.room.league]||{};const t=S.room.theme?themeOf(S.room.theme):null;
-  return (d[team]||[]).filter(p=>!t||(p[t.stat]!==undefined&&p[t.stat]!==null));
-}
-function editDistance(a,b){const row=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){let prev=row[0];row[0]=i;for(let j=1;j<=b.length;j++){const cur=row[j];row[j]=Math.min(row[j]+1,row[j-1]+1,prev+(a[i-1]===b[j-1]?0:1));prev=cur;}}return row[b.length];}
-function nameSimilarity(a,b){if(a===b)return 1;if(!a||!b)return 0;const d=editDistance(a,b);return 1-d/Math.max(a.length,b.length);}
-function findPlayer(team,text){
-  const ps=teamPlayers(team),q=norm(text);if(!q)return null;
-  const full=ps.filter(p=>norm(p.name)===q);if(full.length===1)return full[0];if(full.length>1)return null;
-  const tokens=q.split(' ').filter(Boolean);
-  const exactToken=ps.filter(p=>tokens.some(t=>t.length>=3&&norm(p.name).split(' ').includes(t)));
-  if(exactToken.length===1)return exactToken[0];
-  const partial=ps.filter(p=>tokens.some(t=>t.length>=4&&norm(p.name).split(' ').some(n=>n.includes(t)||t.includes(n))));
-  if(partial.length===1)return partial[0];
-  // Compare each typed word against each part of the player's name (e.g. "mbeuno" -> "Mbeumo").
-  const ranked=ps.map(p=>{
-    const nameTokens=norm(p.name).split(' ');
-    const scores=tokens.map(t=>Math.max(...nameTokens.map(n=>nameSimilarity(t,n))));
-    return {p,score:scores.length?Math.max(...scores):0};
-  }).sort((a,b)=>b.score-a.score);
-  const best=ranked[0],second=ranked[1];
-  return best&&best.score>=0.78&&(!second||best.score-second.score>=0.07)?best.p:null;
+
+function toggleSound(){
+lsSet('dc_sound',soundEnabled()?'off':'on');
+render();
 }
 
-/* Resolve picks: earlier timestamp wins; invalid ones are ignored. */
-function resolve(){
-  const room=S.room,res=[],used=new Set(),filled={};
-  if(!room||!room.teams)return {valid:res,used,filled};
-  for(let r=0;r<=(room.round||0)&&r<room.teams.length;r++){
-    const team=room.teams[r];
-    const ps=S.picks.filter(p=>p.round===r&&(p.team===undefined||p.team===team)).sort((a,b)=>a.ts-b.ts||(a.id<b.id?-1:1));
-    const done=new Set();
-    for(const pk of ps){
-      if(done.has(pk.uid))continue;
-      const pl=findPlayer(team,pk.text);
-      if(!pl)continue;
-      const key=pkey(pl);
-      if(used.has(key))continue;
-      if(slotPos(pk.slot)!==pl.pos)continue;
-      filled[pk.uid]=filled[pk.uid]||{};
-      if(filled[pk.uid][pk.slot])continue;
-      used.add(key);done.add(pk.uid);
-      const v={uid:pk.uid,round:r,slot:pk.slot,player:pl,team};
-      filled[pk.uid][pk.slot]=v;res.push(v);
-    }
-  }
-  return {valid:res,used,filled};
+function playFx(kind='tap'){
+if(!soundEnabled())return;
+try{
+const AC=window.AudioContext||window.webkitAudioContext;
+if(!AC)return;
+audioCtx=audioCtx||new AC();
+if(audioCtx.state==='suspended')audioCtx.resume();
+const now=audioCtx.currentTime;
+const notes=kind==='round'?[523,659,784]:kind==='success'?[660,880]:kind==='error'?[220,165]:[440];
+
+notes.forEach((hz,i)=>{
+const o=audioCtx.createOscillator(),g=audioCtx.createGain();
+o.type=kind==='round'?'triangle':'sine';
+o.frequency.setValueAtTime(hz,now+i*.105);
+g.gain.setValueAtTime(.0001,now+i*.105);
+g.gain.exponentialRampToValueAtTime(.075,now+i*.105+.018);
+g.gain.exponentialRampToValueAtTime(.0001,now+i*.105+.16);
+o.connect(g);g.connect(audioCtx.destination);
+o.start(now+i*.105);o.stop(now+i*.105+.18);
+});
+}catch(e){}
 }
-/* Jogadores que não saíram, e anfitrião efetivo (passa para o próximo se o anfitrião sair). */
+
+function dataset(){
+if(S.room&&S.room.datasetJson){
+try{return JSON.parse(S.room.datasetJson)}catch(e){}
+}
+if(S.room&&S.room.real==='europa'&&EURO)return EURO;
+return DEMO;
+}
+
+function teamPlayers(team){
+const d=dataset()[S.room.league]||{};
+const t=S.room.theme?themeOf(S.room.theme):null;
+return (d[team]||[]).filter(p=>!t||(p[t.stat]!==undefined&&p[t.stat]!==null));
+}
+
+function editDistance(a,b){
+const row=Array.from({length:b.length+1},(_,i)=>i);
+for(let i=1;i<=a.length;i++){
+let prev=row[0];row[0]=i;
+for(let j=1;j<=b.length;j++){
+const cur=row[j];
+row[j]=Math.min(row[j]+1,row[j-1]+1,prev+(a[i-1]===b[j-1]?0:1));
+prev=cur;
+}
+}
+return row[b.length];
+}
+
+function nameSimilarity(a,b){
+if(a===b)return 1;
+if(!a||!b)return 0;
+const d=editDistance(a,b);
+return 1-d/Math.max(a.length,b.length);
+}
+
+function findPlayer(team,text){
+const ps=teamPlayers(team),q=norm(text);
+if(!q)return null;
+
+const full=ps.filter(p=>norm(p.name)===q);
+if(full.length===1)return full[0];
+if(full.length>1)return null;
+
+const tokens=q.split(' ').filter(Boolean);
+const exactToken=ps.filter(p=>tokens.some(t=>t.length>=3&&norm(p.name).split(' ').includes(t)));
+if(exactToken.length===1)return exactToken[0];
+
+const partial=ps.filter(p=>tokens.some(t=>t.length>=4&&norm(p.name).split(' ').some(n=>n.includes(t)||t.includes(n))));
+if(partial.length===1)return partial[0];
+
+const ranked=ps.map(p=>{
+const nameTokens=norm(p.name).split(' ');
+const scores=tokens.map(t=>Math.max(...nameTokens.map(n=>nameSimilarity(t,n))));
+return {p,score:scores.length?Math.max(...scores):0};
+}).sort((a,b)=>b.score-a.score);
+
+const best=ranked[0],second=ranked[1];
+return best&&best.score>=.78&&(!second||best.score-second.score>=.07)?best.p:null;
+}
+
+/* ---------- Resolução das escolhas ---------- */
+function resolve(){
+const room=S.room,res=[],used=new Set(),filled={};
+if(!room||!room.teams)return {valid:res,used,filled};
+
+for(let r=0;r<=(room.round||0)&&r<room.teams.length;r++){
+const team=room.teams[r];
+const ps=S.picks.filter(p=>p.round===r&&(p.team===undefined||p.team===team)).sort((a,b)=>a.ts-b.ts||(a.id<b.id?-1:1));
+const done=new Set();
+
+for(const pk of ps){
+if(done.has(pk.uid))continue;
+const pl=findPlayer(team,pk.text);
+if(!pl)continue;
+const key=pkey(pl);
+if(used.has(key))continue;
+if(slotPos(pk.slot)!==pl.pos)continue;
+
+filled[pk.uid]=filled[pk.uid]||{};
+if(filled[pk.uid][pk.slot])continue;
+
+used.add(key);done.add(pk.uid);
+const v={uid:pk.uid,round:r,slot:pk.slot,player:pl,team};
+filled[pk.uid][pk.slot]=v;
+res.push(v);
+}
+}
+return {valid:res,used,filled};
+}
+
 const activeIds=r=>Object.keys(r.players||{}).filter(u=>!(r.left&&r.left[u]));
 const activePlayers=r=>activeIds(r).map(u=>[u,r.players[u]]);
 const hostOf=r=>(r.left&&r.left[r.hostId])?(activeIds(r)[0]||r.hostId):r.hostId;
+
 const roundComplete=(st,r)=>{
-  const uids=activeIds(S.room);
-  return uids.length>0&&uids.every(u=>st.valid.some(v=>v.uid===u&&v.round===r));
+const uids=activeIds(S.room);
+return uids.length>0&&uids.every(u=>st.valid.some(v=>v.uid===u&&v.round===r));
 };
 
-/* ---------- Conexão ---------- */
-/* Adaptador Supabase: imita doc()/collection() com get/set/update/add/onSnapshot.
-   rooms(code, data jsonb) guarda a sala; picks(id, room, data jsonb) guarda as jogadas. */
+/* ---------- Supabase ---------- */
 function supabaseAdapter(sb){
-  const watch=(table,filter,load,next,err)=>{
-    let dead=false,last=null;
-    const run=async()=>{
-      try{const v=await load();if(dead)return;const j=JSON.stringify(v.raw);if(j===last)return;last=j;next(v.snap)}
-      catch(e){if(!dead&&err)err({code:(e&&(e.code||e.message))||'erro'})}
-    };
-    run();
-    const ch=sb.channel('c'+Math.random().toString(36).slice(2))
-      .on('postgres_changes',{event:'*',schema:'public',table,filter},run).subscribe();
-    const t=setInterval(run,4000);
-    return()=>{dead=true;clearInterval(t);try{sb.removeChannel(ch)}catch(e){}};
-  };
-  const roomRow=async code=>{
-    const {data,error}=await sb.from('rooms').select('data').eq('code',code).maybeSingle();
-    if(error)throw error;
-    return {raw:data,snap:{exists:!!data,data:()=>data?data.data:undefined}};
-  };
-  return{
-    doc:path=>{const code=path.split('/')[1];return{
-      get:async()=>(await roomRow(code)).snap,
-      set:async d=>{const {error}=await sb.from('rooms').upsert({code,data:d});if(error)throw error},
-      update:async d=>{const {error}=await sb.rpc('update_room',{p_code:code,p_patch:d});if(error)throw error},
-      onSnapshot:(next,err)=>watch('rooms','code=eq.'+code,()=>roomRow(code),next,err)
-    }},
-    collection:path=>{const code=path.split('/')[1];return{
-      add:async d=>{const {error}=await sb.from('picks').insert({room:code,data:d});if(error)throw error},
-      onSnapshot:(next,err)=>watch('picks','room=eq.'+code,async()=>{
-        const {data,error}=await sb.from('picks').select('id,data').eq('room',code);
-        if(error)throw error;
-        return {raw:data,snap:{docs:data.map(r=>({id:r.id,data:()=>r.data}))}};
-      },next,err)
-    }}
-  };
+
+const watch=(table,filter,load,next,err)=>{
+let dead=false,last=null;
+
+const run=async()=>{
+try{
+const v=await load();
+if(dead)return;
+const j=JSON.stringify(v.raw);
+if(j===last)return;
+last=j;
+next(v.snap);
+}catch(e){
+if(!dead&&err)err({code:(e&&(e.code||e.message))||'erro'});
 }
+};
+
+run();
+
+const ch=sb.channel('c'+Math.random().toString(36).slice(2))
+.on('postgres_changes',{event:'*',schema:'public',table,filter},run)
+.subscribe();
+
+const t=setInterval(run,4000);
+
+return()=>{
+dead=true;
+clearInterval(t);
+try{sb.removeChannel(ch)}catch(e){}
+};
+};
+
+const roomRow=async code=>{
+const {data,error}=await sb.from('rooms').select('data').eq('code',code).maybeSingle();
+if(error)throw error;
+return {raw:data,snap:{exists:!!data,data:()=>data?data.data:undefined}};
+};
+
+return{
+doc:path=>{
+const code=path.split('/')[1];
+return{
+get:async()=>(await roomRow(code)).snap,
+set:async d=>{
+const {error}=await sb.from('rooms').upsert({code,data:d});
+if(error)throw error;
+},
+update:async d=>{
+const {error}=await sb.rpc('update_room',{p_code:code,p_patch:d});
+if(error)throw error;
+},
+onSnapshot:(next,err)=>watch('rooms','code=eq.'+code,()=>roomRow(code),next,err)
+};
+},
+
+collection:path=>{
+const code=path.split('/')[1];
+return{
+add:async d=>{
+const {error}=await sb.from('picks').insert({room:code,data:d});
+if(error)throw error;
+},
+onSnapshot:(next,err)=>watch('picks','room=eq.'+code,async()=>{
+const {data,error}=await sb.from('picks').select('id,data').eq('room',code);
+if(error)throw error;
+return {raw:data,snap:{docs:data.map(r=>({id:r.id,data:()=>r.data}))}};
+},next,err)
+};
+}
+};
+}
+
+/* ---------- Inicialização ---------- */
 async function init(){
-  try{const r=await fetch('europa.json');if(r.ok)EURO=await r.json()}catch(e){}
-  try{
-    const cfg=window.SUPABASE_CONFIG;
-    if(!cfg||String(cfg.url).includes('COLE_AQUI')||String(cfg.anonKey).includes('COLE_AQUI'))throw new Error('config');
-    const sb=supabase.createClient(cfg.url,cfg.anonKey);
-    let {data:{session}}=await sb.auth.getSession();
-    if(!session){
-      const {data,error}=await sb.auth.signInAnonymously();
-      if(error)throw error;session=data.session;
-    }
-    S.uid=session.user.id;
-    S.db=supabaseAdapter(sb);
-  }catch(e){
-    S.err=(e&&e.message==='config')?'Falta preencher o arquivo supabase-config.js (veja o LEIAME).':'Não foi possível conectar ao Supabase ('+((e&&e.message)||'erro')+'). Veja o LEIAME.';
-  }
-  S.invite=hashCode();
-  const saved=lsGet('dc_room');
-  if(S.db&&S.uid){
-    if(S.invite&&S.name){await enterRoom(S.invite);if(S.code)S.invite=''}
-    else if(!S.invite&&saved){await enterRoom(saved,true)}
-  }
-  render();
+try{
+const r=await fetch('europa.json');
+if(r.ok)EURO=await r.json();
+}catch(e){}
+
+try{
+const cfg=window.SUPABASE_CONFIG;
+
+if(!cfg||String(cfg.url).includes('COLE_AQUI')||String(cfg.anonKey).includes('COLE_AQUI'))
+throw new Error('config');
+
+const sb=supabase.createClient(cfg.url,cfg.anonKey);
+let {data:{session}}=await sb.auth.getSession();
+
+if(!session){
+const {data,error}=await sb.auth.signInAnonymously();
+if(error)throw error;
+session=data.session;
 }
-function leaveSubs(){if(S.unsubRoom)S.unsubRoom();if(S.unsubPicks)S.unsubPicks();S.unsubRoom=S.unsubPicks=null;clearTimeout(S.loadTimer)}
+
+S.uid=session.user.id;
+S.db=supabaseAdapter(sb);
+
+}catch(e){
+S.err=e&&e.message==='config'
+?'Falta preencher o arquivo supabase-config.js (veja o LEIAME).'
+:'Não foi possível conectar ao Supabase ('+((e&&e.message)||'erro')+'). Veja o LEIAME.';
+}
+
+S.invite=hashCode();
+const saved=lsGet('dc_room');
+
+if(S.db&&S.uid){
+if(S.invite&&S.name){
+await enterRoom(S.invite);
+if(S.code)S.invite='';
+}else if(!S.invite&&saved){
+await enterRoom(saved,true);
+}
+}
+
+render();
+}
+
+function leaveSubs(){
+if(S.unsubRoom)S.unsubRoom();
+if(S.unsubPicks)S.unsubPicks();
+S.unsubRoom=S.unsubPicks=null;
+clearTimeout(S.loadTimer);
+}
+
 function subscribe(code){
-  leaveSubs();S.code=code;S.room=null;S.picks=[];S.advanced={};
-  S.loadTimer=setTimeout(()=>{if(!S.room){S.info='Ainda sem resposta da sala. Confira a conexão.';render()}},10000);
-  S.unsubRoom=S.db.doc('rooms/'+code).onSnapshot(s=>{
-    S.room=s.exists?s.data():null;
-    if(!s.exists){S.err='Sala não encontrada.';}
-    else{S.info='';hostTick()}
-    render();
-  },e=>{S.err='Erro na sala: '+e.code;render()});
-  S.unsubPicks=S.db.collection('rooms/'+code+'/picks').onSnapshot(s=>{
-    S.picks=s.docs.map(d=>Object.assign({id:d.id},d.data()));hostTick();render();
-  },e=>{});
+leaveSubs();
+S.code=code;S.room=null;S.picks=[];S.advanced={};
+
+S.loadTimer=setTimeout(()=>{
+if(!S.room){
+S.info='Ainda sem resposta da sala. Confira a conexão.';
+render();
 }
+},10000);
+
+S.unsubRoom=S.db.doc('rooms/'+code).onSnapshot(s=>{
+S.room=s.exists?s.data():null;
+if(!s.exists){
+S.err='Sala não encontrada.';
+}else{
+S.info='';
+hostTick();
+}
+render();
+},e=>{
+S.err='Erro na sala: '+e.code;
+render();
+});
+
+S.unsubPicks=S.db.collection('rooms/'+code+'/picks').onSnapshot(s=>{
+S.picks=s.docs.map(d=>Object.assign({id:d.id},d.data()));
+hostTick();
+render();
+},e=>{});
+}
+
 async function enterRoom(code,silent){
-  code=code.toUpperCase().trim();
-  try{
-    const s=await S.db.doc('rooms/'+code).get();
-    if(!s.exists){if(!silent)S.err='Sala não encontrada.';lsSet('dc_room','');return}
-    const r=s.data();
-    if(!(r.players&&r.players[S.uid])){
-      if(r.status!=='lobby'){S.err='Essa partida já começou.';return}
-      await S.db.doc('rooms/'+code).update({players:{[S.uid]:{name:S.name}}});
-    }
-    if(r.left&&r.left[S.uid])await S.db.doc('rooms/'+code).update({left:{[S.uid]:false}});
-    lsSet('dc_room',code);S.err='';subscribe(code);
-  }catch(e){S.err='Não foi possível entrar ('+(e.code||'erro')+').'}
+code=code.toUpperCase().trim();
+
+try{
+const s=await S.db.doc('rooms/'+code).get();
+
+if(!s.exists){
+if(!silent)S.err='Sala não encontrada.';
+lsSet('dc_room','');
+return;
 }
+
+const r=s.data();
+
+if(!(r.players&&r.players[S.uid])){
+if(r.status!=='lobby'){
+S.err='Essa partida já começou.';
+return;
+}
+await S.db.doc('rooms/'+code).update({players:{[S.uid]:{name:S.name}}});
+}
+
+if(r.left&&r.left[S.uid]){
+await S.db.doc('rooms/'+code).update({left:{[S.uid]:false}});
+}
+
+lsSet('dc_room',code);
+S.err='';
+subscribe(code);
+
+}catch(e){
+S.err='Não foi possível entrar ('+(e.code||'erro')+').';
+}
+}
+
 async function createRoom(){
-  if(!S.name){S.err='Digite seu apelido.';return render()}
-  let ds='';
-  if(S.importText.trim()){
-    try{
-      const j=JSON.parse(S.importText);
-      if(!j[S.league]||Object.keys(j[S.league]).length<6)throw new Error('A liga escolhida precisa de pelo menos 6 times no JSON.');
-      ds=JSON.stringify(j);if(ds.length>200000)throw new Error('JSON grande demais (máx. ~200 KB).');
-    }catch(e){S.err='Dados importados inválidos: '+e.message;return render()}
-  }
-  const code=Array.from({length:5},()=>'ABCDEFGHJKLMNPQRSTUVWXYZ'[Math.floor(Math.random()*24)]).join('');
-  try{
-    await S.db.doc('rooms/'+code).set({code,hostId:S.uid,league:S.league,status:'lobby',round:0,
-      players:{[S.uid]:{name:S.name}},datasetJson:ds,real:(!ds&&S.league==='europa'&&EURO)?'europa':'',createdAt:Date.now()});
-    lsSet('dc_room',code);S.err='';subscribe(code);
-  }catch(e){S.err='Não foi possível criar a sala ('+(e.code||'erro')+').'}
-  render();
+if(!S.name){
+S.err='Digite seu apelido.';
+return render();
 }
+
+let ds='';
+
+if(S.importText.trim()){
+try{
+const j=JSON.parse(S.importText);
+
+if(!j[S.league]||Object.keys(j[S.league]).length<6)
+throw new Error('A liga escolhida precisa de pelo menos 6 times no JSON.');
+
+ds=JSON.stringify(j);
+
+if(ds.length>200000)
+throw new Error('JSON grande demais (máx. ~200 KB).');
+
+}catch(e){
+S.err='Dados importados inválidos: '+e.message;
+return render();
+}
+}
+
+const code=Array.from({length:5},()=>'ABCDEFGHJKLMNPQRSTUVWXYZ'[Math.floor(Math.random()*24)]).join('');
+
+try{
+await S.db.doc('rooms/'+code).set({
+code,
+hostId:S.uid,
+league:S.league,
+status:'lobby',
+round:0,
+players:{[S.uid]:{name:S.name}},
+datasetJson:ds,
+real:(!ds&&S.league==='europa'&&EURO)?'europa':'',
+createdAt:Date.now()
+});
+
+lsSet('dc_room',code);
+S.err='';
+subscribe(code);
+
+}catch(e){
+S.err='Não foi possível criar a sala ('+(e.code||'erro')+').';
+}
+
+render();
+}
+
 async function startGame(){
-  if(activePlayers(S.room).length<2){S.err='A partida precisa de pelo menos 2 jogadores. Convide alguém antes de começar.';return render()}
-  const d=dataset()[S.room.league]||{};
-  const names=Object.keys(d);
-  if(names.length<6){S.err='A liga tem menos de 6 times.';return render()}
-  const order=shuffle(names);
-  const tm=dataset()._temas,pool=tm?THEMES.filter(t=>tm.includes(t.id)):THEMES;
-  try{
-    await S.db.doc('rooms/'+S.code).update({status:'playing',round:0,
-      theme:pool[Math.floor(Math.random()*pool.length)].id,
-      teams:order.slice(0,6),skips:0,spare:order.slice(6,6+MAX_SKIPS)});
-  }catch(e){S.err='Erro ao iniciar ('+(e.code||'')+').';render()}
+if(activePlayers(S.room).length<2){
+S.err='A partida precisa de pelo menos 2 jogadores. Convide alguém antes de começar.';
+return render();
 }
+
+const d=dataset()[S.room.league]||{};
+const names=Object.keys(d);
+
+if(names.length<6){
+S.err='A liga tem menos de 6 times.';
+return render();
+}
+
+const order=shuffle(names);
+const tm=dataset()._temas;
+const pool=tm?THEMES.filter(t=>tm.includes(t.id)):THEMES;
+
+try{
+await S.db.doc('rooms/'+S.code).update({
+status:'playing',
+round:0,
+theme:pool[Math.floor(Math.random()*pool.length)].id,
+teams:order.slice(0,6),
+skips:0,
+spare:order.slice(6,6+MAX_SKIPS)
+});
+}catch(e){
+S.err='Erro ao iniciar ('+(e.code||'')+').';
+render();
+}
+}
+
 async function skipTeam(){
-  const r=S.room,used=r.skips||0,spare=r.spare||[];
-  if(used>=MAX_SKIPS||used>=spare.length){S.err='Acabaram os pulos desta partida.';return render()}
-  if(roundComplete(resolve(),r.round))return;
-  const teams=r.teams.slice();teams[r.round]=spare[used];
-  try{await S.db.doc('rooms/'+S.code).update({teams,skips:used+1});S.err='';S.draft=''}
-  catch(e){S.err='Não deu para pular ('+(e.code||'erro')+').'}
-  render();
+const r=S.room,used=r.skips||0,spare=r.spare||[];
+
+if(used>=MAX_SKIPS||used>=spare.length){
+S.err='Acabaram os pulos desta partida.';
+return render();
 }
+
+if(roundComplete(resolve(),r.round))return;
+
+const teams=r.teams.slice();
+teams[r.round]=spare[used];
+
+try{
+await S.db.doc('rooms/'+S.code).update({teams,skips:used+1});
+S.err='';
+S.draft='';
+}catch(e){
+S.err='Não deu para pular ('+(e.code||'erro')+').';
+}
+
+render();
+}
+
 function hostTick(){
-  const r=S.room;if(!r||hostOf(r)!==S.uid||r.status!=='playing')return;
-  const st=resolve();const rd=r.round||0;
-  if(S.advanced[rd]||!roundComplete(st,rd))return;
-  S.advanced[rd]=true;
-  setTimeout(()=>{
-    const upd=rd>=5?{status:'finished'}:{round:rd+1};
-    S.db.doc('rooms/'+S.code).update(upd).catch(()=>{S.advanced[rd]=false});
-  },3200);
+const r=S.room;
+if(!r||hostOf(r)!==S.uid||r.status!=='playing')return;
+
+const st=resolve();
+const rd=r.round||0;
+
+if(S.advanced[rd]||!roundComplete(st,rd))return;
+
+S.advanced[rd]=true;
+
+setTimeout(()=>{
+const upd=rd>=5?{status:'finished'}:{round:rd+1};
+S.db.doc('rooms/'+S.code).update(upd).catch(()=>{
+S.advanced[rd]=false;
+});
+},3200);
 }
+
 async function sendPick(){
-  const r=S.room,st=resolve(),rd=r.round,team=r.teams[rd];
-  const mine=(st.filled[S.uid]||{});
-  if(!S.sel){S.err='Toque numa posição vazia do campo.';return render()}
-  if(mine[S.sel]){S.err='Essa posição já está preenchida.';return render()}
-  const pl=findPlayer(team,S.draft);
-  if(!pl){S.err='Não achei esse jogador no '+team+' (ou ele não tem dado para este tema). Se houver dois com o mesmo sobrenome, digite o nome completo.';return render()}
-  if(pl.pos!==slotPos(S.sel)){S.err=pl.name+' é '+POS_NAME[pl.pos].toLowerCase()+', não '+POS_NAME[slotPos(S.sel)].toLowerCase()+'.';return render()}
-  if(st.used.has(pkey(pl))){S.err=pl.name+' já foi escolhido.';return render()}
-  S.busy=true;S.err='';render();
-  try{
-    await S.db.collection('rooms/'+S.code+'/picks').add({round:rd,uid:S.uid,slot:S.sel,text:S.draft,team,ts:Date.now()});
-    S.draft='';
-  }catch(e){S.err='Falha ao enviar ('+(e.code||'')+'). Tente de novo.'}
-  S.busy=false;render();
+const r=S.room,st=resolve(),rd=r.round,team=r.teams[rd];
+const mine=st.filled[S.uid]||{};
+
+if(!S.sel){
+S.err='Toque numa posição vazia do campo.';
+return render();
 }
 
-/* ---------- Telas ---------- */
-function themeChip(){const t=themeOf(S.room.theme);const direction=t.dir===1?'Vence quem somar MAIS':'Vence quem somar MENOS';const symbol=({'gols':'⚽','assist':'🎯','verm':'🟥','amar':'🟨','valorMais':'💎','valorMenos':'💰','alto':'📏','baixo':'📐','pique':'⚡','transf':'💶'})[t.id]||'🏆';return <section class="theme-stage enter" aria-label="Tema da rodada: ${esc(t.label)}"><div><div class="theme-kicker">★ DESAFIO DA RODADA ★</div><div class="theme-title">${esc(t.label)}</div><p class="theme-rule">${direction} neste critério. Monte seu time e escolha com estratégia.</p></div><div class="theme-symbol" aria-hidden="true">${symbol}</div></section>}
+if(mine[S.sel]){
+S.err='Essa posição já está preenchida.';
+return render();
+}
+
+const pl=findPlayer(team,S.draft);
+
+if(!pl){
+S.err='Não achei esse jogador no '+team+' (ou ele não tem dado para este tema). Se houver dois com o mesmo sobrenome, digite o nome completo.';
+return render();
+}
+
+if(pl.pos!==slotPos(S.sel)){
+S.err=pl.name+' é '+POS_NAME[pl.pos].toLowerCase()+', não '+POS_NAME[slotPos(S.sel)].toLowerCase()+'.';
+return render();
+}
+
+if(st.used.has(pkey(pl))){
+S.err=pl.name+' já foi escolhido.';
+return render();
+}
+
+S.busy=true;S.err='';
+render();
+
+try{
+await S.db.collection('rooms/'+S.code+'/picks').add({
+round:rd,
+uid:S.uid,
+slot:S.sel,
+text:S.draft,
+team,
+ts:Date.now()
+});
+S.draft='';
+}catch(e){
+S.err='Falha ao enviar ('+(e.code||'')+'). Tente de novo.';
+}
+
+S.busy=false;
+render();
+}
+
+/* ---------- Tema da rodada ---------- */
+function themeChip(){
+const t=themeOf(S.room.theme);
+const direction=t.dir===1?'Vence quem somar MAIS':'Vence quem somar MENOS';
+
+const symbol={
+gols:'⚽',assist:'🎯',verm:'🟥',amar:'🟨',
+valorMais:'💎',valorMenos:'💰',alto:'📏',
+baixo:'📐',pique:'⚡',transf:'💶'
+}[t.id]||'🏆';
+
+return `
+<section class="theme-stage enter" aria-label="Tema da rodada: ${esc(t.label)}">
+<div>
+<div class="theme-kicker">★ DESAFIO DA RODADA ★</div>
+<div class="theme-title">${esc(t.label)}</div>
+<p class="theme-rule">${direction} neste critério. Monte seu time e escolha com estratégia.</p>
+</div>
+<div class="theme-symbol" aria-hidden="true">${symbol}</div>
+</section>`;
+}
+
+/* ---------- Tela inicial ---------- */
 function viewHome(){
-  const ok=S.db&&S.uid;
-  return `
-  <div><p class="label">Jogo para celular · 2 a 8 amigos</p><h1>Duelo de Craques</h1>
-  <p class="muted" style="margin-top:8px">Sorteia o tema e os times. Cada um escolhe, de memória, o jogador que melhor se encaixa. Quem somar mais no tema vence.</p></div>
-  ${S.err?<p class="err">${esc(S.err)}</p>:''}
-  <div class="card">
-    <label class="label" for="nick">Seu apelido</label>
-    <input id="nick" maxlength="16" value="${esc(S.name)}" placeholder="Ex.: Tiago">
-  </div>
-  ${S.invite?`<div class="card win"><h3>Convite para a sala ${esc(S.invite)}</h3>
-    <p class="small muted">Digite seu apelido acima e toque em entrar.</p>
-    <button class="primary" data-act="joininvite" ${ok?'':'disabled'}>Entrar na sala</button></div>`:''}
-  <div class="card">
-    <h3>Criar sala</h3>
-    <label class="label" for="league">Liga</label>
-    <select id="league">${Object.entries(LEAGUES).map(([k,v])=><option value="${k}" ${S.league===k?'selected':''}>${v}</option>).join('')}</select>
-    <details><summary>Importar dados reais (JSON)</summary>
-      <p class="small muted" style="margin:8px 0">Sem isso, o jogo usa times e jogadores <b>fictícios de demonstração</b>. Formato: {"europa":{"Time":[{"name":"…","pos":"GK|ZAG|MEI|ATA","altura":190,"gols":0,"assist":0,"verm":0,"amar":0,"valor":10,"pique":32,"transf":8}]}}</p>
-      <textarea id="imp" placeholder='{"europa":{...}}'>${esc(S.importText)}</textarea>
-    </details>
-    <button class="primary" data-act="create" ${ok?'':'disabled'}>Criar sala</button>
-  </div>
-  <div class="card">
-    <h3>Entrar numa sala</h3>
-    <input id="joincode" maxlength="5" placeholder="CÓDIGO" style="text-transform:uppercase;letter-spacing:.2em;text-align:center">
-    <button data-act="join" ${ok?'':'disabled'}>Entrar</button>
-  </div>
-  <p class="small muted">Europa usa dados reais do Transfermarkt via transfermarkt-datasets (CC0), até jul/2026. Brasil e seleções ainda usam times fictícios de demonstração.</p>`;
-}
-function viewLobby(){
-  const r=S.room,pl=activePlayers(r),host=hostOf(r)===S.uid;
-  return `
-  <div><p class="label">Código da sala</p><div class="code">${esc(r.code)}</div><p class="muted small">${esc(LEAGUES[r.league])}${r.datasetJson?' · dados importados':(r.real==='europa'?' · dados do Transfermarkt (transfermarkt-datasets, CC0), até jul/2026':' · dados fictícios de demonstração')}</p>
-  ${r.real==='europa'&&!EURO?'<p class="err">Os dados reais não carregaram neste aparelho. Recarregue a página.</p>':''}</div>
-  ${S.err?<p class="err">${esc(S.err)}</p>:''}
-  <div class="card"><h3>Jogadores (${pl.length})</h3>
-    <ul class="list">${pl.map(([id,p])=><li><span>${esc(p.name)}</span>${id===hostOf(r)?'<span class="chip">anfitrião</span>':''}</li>).join('')}</ul>
-  </div>
-  <div class="card"><label class="label" for="invite">Link de convite</label>
-    <input id="invite" readonly value="${esc(inviteUrl(r.code))}">
-    <button data-act="copy">Copiar link</button>
-    ${S.info?<p class="small muted">${esc(S.info)}</p>:''}
-    <p class="small muted">Quem abrir o link entra direto nesta sala. Mande pelo WhatsApp ou onde preferir.</p></div>
-  ${host?<button class="primary" data-act="start" ${pl.length<2?'disabled':''}>Sortear tema e começar</button><p class="small muted">${pl.length<2?'É necessário ter pelo menos 2 jogadores para começar.':'Todos prontos! Pode iniciar a partida.'} Passe o código para os amigos entrarem.</p>
-        :<p class="muted">Aguardando o anfitrião começar…</p>}
-  <button data-act="leave">Sair da sala</button>`;
-}
-function pitchHtml(filled,t,interactive){
-  return <div class="pitch">${SLOT_LINES.map(line=><div class="line">${line.map(s=>{
-    const f=filled[s];
-    if(f)return <div class="slot full"><b>${POS_NAME[slotPos(s)].toUpperCase()}</b><span>${esc(f.player.name)}</span><span class="v">${fmt(f.player[t.stat],t)}</span></div>;
-    return <button class="slot ${S.sel===s?'sel':''}" data-act="slot" data-slot="${s}" ${interactive?'':'disabled'}><b>${POS_NAME[slotPos(s)].toUpperCase()}</b><span class="muted">vazio</span></button>;
-  }).join('')}</div>).join('')}</div>;
-}
-function viewGame(){
-  const r=S.room,t=themeOf(r.theme),rd=r.round,team=r.teams[rd],st=resolve();
-  const mine=st.filled[S.uid]||{};
-  const myValid=st.valid.find(v=>v.uid===S.uid&&v.round===rd);
-  const complete=roundComplete(st,rd);
-  const sentAny=S.picks.some(p=>p.uid===S.uid&&p.round===rd);
-  if(!S.sel||mine[S.sel]){S.sel=SLOTS.find(s=>!mine[s])||null}
-  const players=activePlayers(r);
-  let action='';
-  if(complete){
-    action=<div class="card"><h3>Rodada ${rd+1} fechada</h3><ul class="list">${st.valid.filter(v=>v.round===rd).map(v=><li><span>${esc((r.players[v.uid]||{}).name||'?')}: ${esc(v.player.name)}</span><span class="big">${fmt(v.player[t.stat],t)}</span></li>).join('')}</ul><p class="small muted">${rd>=5?'Calculando o resultado final…':'Próximo time saindo…'}</p></div>;
-  }else if(myValid){
-    action=<div class="card"><p>Você enviou <b>${esc(myValid.player.name)}</b>. Aguardando os outros.</p></div>;
-  }else{
-    const lost=sentAny?<p class="err">Seu último envio não valeu (alguém escolheu antes, ou não é desse time). Mande outro.</p>:'';
-    action=`<div class="card">
-      <p class="label">Posição escolhida: ${S.sel?POS_NAME[slotPos(S.sel)]:'nenhuma'}</p>
-      <input id="guess" autocomplete="off" autocapitalize="words" placeholder="Digite o nome do jogador do ${esc(team)}" value="${esc(S.draft)}"><p class="small muted">Pode escrever sem acentos ou com pequenos erros de digitação; nomes ambíguos exigem mais precisão.</p>
-      ${lost}${S.err?<p class="err">${esc(S.err)}</p>:''}
-      <button class="primary" data-act="send" ${S.busy||!S.sel?'disabled':''}>Enviar</button></div>`;
-  }
-  const left=Math.min(MAX_SKIPS,(r.spare||[]).length)-(r.skips||0);
-  const skipBtn=complete?'':<button data-act="skip" ${left>0?'':'disabled'}>Pular este time (restam ${Math.max(left,0)} de ${MAX_SKIPS} na partida)</button>;
-  const past=[];
-  for(let i=0;i<rd;i++){past.push(<li><span class="club-name">${crestHtml(r.teams[i],true)}${i+1}. ${esc(r.teams[i])}</span><span class="small muted">${st.valid.filter(v=>v.round===i).length} escolhas</span></li>)}
-  return `
-  <div class="row between"><span class="chip">Sala ${esc(r.code)}</span><span class="chip">Rodada ${rd+1}/6</span><button class="sound-toggle" data-act="sound" aria-pressed="${soundEnabled()}">${soundEnabled()?'🔊 Sons ligados':'🔇 Sons desligados'}</button></div>
-  ${themeChip()}
-  <div><p class="label">Time sorteado</p><div class="team-hero">${crestHtml(team)}<div class="team">${esc(team)}</div></div>
-  <p class="small muted">${esc(LEAGUES[r.league])} · ${st.used.size} jogadores já usados</p></div>
-  ${pitchHtml(mine,t,!myValid&&!complete)}
-  ${action}
-  ${skipBtn}
-  <div class="row">${players.map(([id,p])=>{const done=st.valid.some(v=>v.uid===id&&v.round===rd);return <span class="chip ${done?'ok':''}">${esc(p.name)} ${done?'✓':'…'}</span>}).join('')}</div>
-  ${past.length?<details><summary>Times anteriores</summary><ul class="list" style="margin-top:8px">${past.join('')}</ul></details>:''}
-  <button data-act="leave">Sair da partida</button>`;
-}
-function viewFinished(){
-  const r=S.room,t=themeOf(r.theme),st=resolve();
-  const rows=Object.entries(r.players||{}).filter(([id])=>!(r.left&&r.left[id])).map(([id,p])=>{
-    const f=st.filled[id]||{};const vals=SLOTS.map(s=>f[s]?f[s].player[t.stat]:null);
-    const total=vals.reduce((a,b)=>a+(b||0),0);return {id,name:p.name,f,total,n:vals.filter(v=>v!==null).length};
-  }).sort((a,b)=>t.dir===1?b.total-a.total:(a.n<6?1:0)-(b.n<6?1:0)||a.total-b.total);
-  return `
-  <div><p class="label">Fim de jogo</p><h2>${esc(rows[0]?rows[0].name:'')} venceu</h2><p class="muted small">${esc(t.label)}: ${t.dir===1?'vence quem somar mais':'vence quem somar menos'}</p></div>
-  ${rows.map((x,i)=>`<div class="card ${i===0?'win':''}"><div class="row between"><h3>${i+1}. ${esc(x.name)}</h3><span class="big">${fmt(x.total,t)}</span></div>
-    <ul class="list">${SLOTS.map(s=>x.f[s]?<li><span>${POS_NAME[slotPos(s)]}: ${esc(x.f[s].player.name)} <span class="small muted">(${crestHtml(x.f[s].team,true)}${esc(x.f[s].team)})</span></span><span>${fmt(x.f[s].player[t.stat],t)}</span></li>:<li><span class="muted">${POS_NAME[slotPos(s)]}: sem escolha</span><span>—</span></li>).join('')}</ul></div>`).join('')}
-  <button data-act="leave">Voltar ao início</button>`;
+const ok=S.db&&S.uid;
+
+return `
+<div>
+<p class="label">Jogo para celular · 2 a 8 amigos</p>
+<h1>Duelo de Craques</h1>
+<p class="muted" style="margin-top:8px">Sorteia o tema e os times. Cada um escolhe, de memória, o jogador que melhor se encaixa. Quem somar mais no tema vence.</p>
+</div>
+
+${S.err?`<p class="err">${esc(S.err)}</p>`:''}
+
+<div class="card">
+<label class="label" for="nick">Seu apelido</label>
+<input id="nick" maxlength="16" value="${esc(S.name)}" placeholder="Ex.: Tiago">
+</div>
+
+${S.invite?`
+<div class="card win">
+<h3>Convite para a sala ${esc(S.invite)}</h3>
+<p class="small muted">Digite seu apelido acima e toque em entrar.</p>
+<button class="primary" data-act="joininvite" ${ok?'':'disabled'}>Entrar na sala</button>
+</div>`:''}
+
+<div class="card">
+<h3>Criar sala</h3>
+<label class="label" for="league">Liga</label>
+
+<select id="league">
+${Object.entries(LEAGUES).map(([k,v])=>`
+<option value="${k}" ${S.league===k?'selected':''}>${v}</option>
+`).join('')}
+</select>
+
+<details>
+<summary>Importar dados reais (JSON)</summary>
+<p class="small muted" style="margin:8px 0">Sem isso, o jogo usa times e jogadores fictícios de demonstração. Formato: {"europa":{"Time":[{"name":"…","pos":"GK|ZAG|MEI|ATA","altura":190,"gols":0,"assist":0,"verm":0,"amar":0,"valor":10,"pique":32,"transf":8}]}}</p>
+<textarea id="imp" placeholder='{"europa":{...}}'>${esc(S.importText)}</textarea>
+</details>
+
+<button class="primary" data-act="create" ${ok?'':'disabled'}>Criar sala</button>
+</div>
+
+<div class="card">
+<h3>Entrar numa sala</h3>
+<input id="joincode" maxlength="5" placeholder="CÓDIGO" style="text-transform:uppercase;letter-spacing:.2em;text-align:center">
+<button data-act="join" ${ok?'':'disabled'}>Entrar</button>
+</div>
+
+<p class="small muted">Europa usa dados reais do Transfermarkt via transfermarkt-datasets (CC0), até jul/2026. Brasil e seleções ainda usam times fictícios de demonstração.</p>
+`;
 }
 
+/* ---------- Lobby ---------- */
+function viewLobby(){
+const r=S.room,pl=activePlayers(r),host=hostOf(r)===S.uid;
+
+return `
+<div>
+<p class="label">Código da sala</p>
+<div class="code">${esc(r.code)}</div>
+<p class="muted small">${esc(LEAGUES[r.league])}${r.datasetJson?' · dados importados':(r.real==='europa'?' · dados do Transfermarkt (transfermarkt-datasets, CC0), até jul/2026':' · dados fictícios de demonstração')}</p>
+${r.real==='europa'&&!EURO?'<p class="err">Os dados reais não carregaram neste aparelho. Recarregue a página.</p>':''}
+</div>
+
+${S.err?`<p class="err">${esc(S.err)}</p>`:''}
+
+<div class="card">
+<h3>Jogadores (${pl.length})</h3>
+<ul class="list">
+${pl.map(([id,p])=>`
+<li>
+<span>${esc(p.name)}</span>
+${id===hostOf(r)?'<span class="chip">anfitrião</span>':''}
+</li>
+`).join('')}
+</ul>
+</div>
+
+<div class="card">
+<label class="label" for="invite">Link de convite</label>
+<input id="invite" readonly value="${esc(inviteUrl(r.code))}">
+<button data-act="copy">Copiar link</button>
+${S.info?`<p class="small muted">${esc(S.info)}</p>`:''}
+<p class="small muted">Quem abrir o link entra direto nesta sala. Mande pelo WhatsApp ou onde preferir.</p>
+</div>
+
+${host?`
+<button class="primary" data-act="start" ${pl.length<2?'disabled':''}>Sortear tema e começar</button>
+<p class="small muted">${pl.length<2?'É necessário ter pelo menos 2 jogadores para começar.':'Todos prontos! Pode iniciar a partida.'} Passe o código para os amigos entrarem.</p>
+`:'<p class="muted">Aguardando o anfitrião começar…</p>'}
+
+<button data-act="leave">Sair da sala</button>
+`;
+}
+
+/* ---------- Campo ---------- */
+function pitchHtml(filled,t,interactive){
+return `
+<div class="pitch">
+${SLOT_LINES.map(line=>`
+<div class="line">
+${line.map(s=>{
+const f=filled[s];
+
+if(f){
+return `
+<div class="slot full">
+<b>${POS_NAME[slotPos(s)].toUpperCase()}</b>
+<span>${esc(f.player.name)}</span>
+<span class="v">${fmt(f.player[t.stat],t)}</span>
+</div>`;
+}
+
+return `
+<button class="slot ${S.sel===s?'sel':''}" data-act="slot" data-slot="${s}" ${interactive?'':'disabled'}>
+<b>${POS_NAME[slotPos(s)].toUpperCase()}</b>
+<span class="muted">vazio</span>
+</button>`;
+}).join('')}
+</div>
+`).join('')}
+</div>`;
+}
+
+/* ---------- Partida ---------- */
+function viewGame(){
+const r=S.room,t=themeOf(r.theme),rd=r.round,team=r.teams[rd],st=resolve();
+const mine=st.filled[S.uid]||{};
+const myValid=st.valid.find(v=>v.uid===S.uid&&v.round===rd);
+const complete=roundComplete(st,rd);
+const sentAny=S.picks.some(p=>p.uid===S.uid&&p.round===rd);
+
+if(!S.sel||mine[S.sel]){
+S.sel=SLOTS.find(s=>!mine[s])||null;
+}
+
+const players=activePlayers(r);
+let action='';
+
+if(complete){
+action=`
+<div class="card">
+<h3>Rodada ${rd+1} fechada</h3>
+<ul class="list">
+${st.valid.filter(v=>v.round===rd).map(v=>`
+<li>
+<span>${esc((r.players[v.uid]||{}).name||'?')}: ${esc(v.player.name)}</span>
+<span class="big">${fmt(v.player[t.stat],t)}</span>
+</li>`).join('')}
+</ul>
+<p class="small muted">${rd>=5?'Calculando o resultado final…':'Próximo time saindo…'}</p>
+</div>`;
+}else if(myValid){
+action=`
+<div class="card">
+<p>Você enviou <b>${esc(myValid.player.name)}</b>. Aguardando os outros.</p>
+</div>`;
+}else{
+const lost=sentAny?'<p class="err">Seu último envio não valeu (alguém escolheu antes, ou não é desse time). Mande outro.</p>':'';
+
+action=`
+<div class="card">
+<p class="label">Posição escolhida: ${S.sel?POS_NAME[slotPos(S.sel)]:'nenhuma'}</p>
+
+<input id="guess" autocomplete="off" autocapitalize="words" placeholder="Digite o nome do jogador do ${esc(team)}" value="${esc(S.draft)}">
+
+<p class="small muted">Pode escrever sem acentos ou com pequenos erros de digitação; nomes ambíguos exigem mais precisão.</p>
+${lost}
+${S.err?`<p class="err">${esc(S.err)}</p>`:''}
+
+<button class="primary" data-act="send" ${S.busy||!S.sel?'disabled':''}>Enviar</button>
+</div>`;
+}
+
+const left=Math.min(MAX_SKIPS,(r.spare||[]).length)-(r.skips||0);
+
+const skipBtn=complete?'':`
+<button data-act="skip" ${left>0?'':'disabled'}>
+Pular este time (restam ${Math.max(left,0)} de ${MAX_SKIPS} na partida)
+</button>`;
+
+const past=[];
+
+for(let i=0;i<rd;i++){
+past.push(`
+<li>
+<span class="club-name">${crestHtml(r.teams[i],true)}${i+1}. ${esc(r.teams[i])}</span>
+<span class="small muted">${st.valid.filter(v=>v.round===i).length} escolhas</span>
+</li>`);
+}
+
+return `
+<div class="row between">
+<span class="chip">Sala ${esc(r.code)}</span>
+<span class="chip">Rodada ${rd+1}/6</span>
+<button class="sound-toggle" data-act="sound" aria-pressed="${soundEnabled()}">${soundEnabled()?'🔊 Sons ligados':'🔇 Sons desligados'}</button>
+</div>
+
+${themeChip()}
+
+<div>
+<p class="label">Time sorteado</p>
+<div class="team-hero">${crestHtml(team)}<div class="team">${esc(team)}</div></div>
+<p class="small muted">${esc(LEAGUES[r.league])} · ${st.used.size} jogadores já usados</p>
+</div>
+
+${pitchHtml(mine,t,!myValid&&!complete)}
+${action}
+${skipBtn}
+
+<div class="row">
+${players.map(([id,p])=>{
+const done=st.valid.some(v=>v.uid===id&&v.round===rd);
+return `<span class="chip ${done?'ok':''}">${esc(p.name)} ${done?'✓':'…'}</span>`;
+}).join('')}
+</div>
+
+${past.length?`
+<details>
+<summary>Times anteriores</summary>
+<ul class="list" style="margin-top:8px">${past.join('')}</ul>
+</details>`:''}
+
+<button data-act="leave">Sair da partida</button>
+`;
+}
+
+/* ---------- Resultado ---------- */
+function viewFinished(){
+const r=S.room,t=themeOf(r.theme),st=resolve();
+
+const rows=Object.entries(r.players||{})
+.filter(([id])=>!(r.left&&r.left[id]))
+.map(([id,p])=>{
+const f=st.filled[id]||{};
+const vals=SLOTS.map(s=>f[s]?f[s].player[t.stat]:null);
+const total=vals.reduce((a,b)=>a+(b||0),0);
+
+return {
+id,
+name:p.name,
+f,
+total,
+n:vals.filter(v=>v!==null).length
+};
+})
+.sort((a,b)=>t.dir===1
+?b.total-a.total
+:(a.n<6?1:0)-(b.n<6?1:0)||a.total-b.total);
+
+return `
+<div>
+<p class="label">Fim de jogo</p>
+<h2>${esc(rows[0]?rows[0].name:'')} venceu</h2>
+<p class="muted small">${esc(t.label)}: ${t.dir===1?'vence quem somar mais':'vence quem somar menos'}</p>
+</div>
+
+${rows.map((x,i)=>`
+<div class="card ${i===0?'win':''}">
+<div class="row between">
+<h3>${i+1}. ${esc(x.name)}</h3>
+<span class="big">${fmt(x.total,t)}</span>
+</div>
+
+<ul class="list">
+${SLOTS.map(s=>x.f[s]?`
+<li>
+<span>
+${POS_NAME[slotPos(s)]}: ${esc(x.f[s].player.name)}
+<span class="small muted">(${crestHtml(x.f[s].team,true)}${esc(x.f[s].team)})</span>
+</span>
+<span>${fmt(x.f[s].player[t.stat],t)}</span>
+</li>
+`:`
+<li>
+<span class="muted">${POS_NAME[slotPos(s)]}: sem escolha</span>
+<span>—</span>
+</li>
+`).join('')}
+</ul>
+</div>
+`).join('')}
+
+<button data-act="leave">Voltar ao início</button>
+`;
+}
+
+/* ---------- Renderização ---------- */
 function render(){
-  const ae=document.activeElement,id=ae&&ae.id,pos=ae&&ae.selectionStart;
-  if(S.room&&S.room.status==='playing'&&S.room.round!==lastAnnouncedRound){if(lastAnnouncedRound!==null)playFx('round');lastAnnouncedRound=S.room.round;}
-  if(!S.room||!S.code)$app.innerHTML=viewHome();
-  else if(S.room.status==='lobby')$app.innerHTML=viewLobby();
-  else if(S.room.status==='playing')$app.innerHTML=viewGame();
-  else $app.innerHTML=viewFinished();
-  if(id){const el=document.getElementById(id);if(el){el.focus();try{el.setSelectionRange(pos,pos)}catch(e){}}}
+const ae=document.activeElement,id=ae&&ae.id,pos=ae&&ae.selectionStart;
+
+if(S.room&&S.room.status==='playing'&&S.room.round!==lastAnnouncedRound){
+if(lastAnnouncedRound!==null)playFx('round');
+lastAnnouncedRound=S.room.round;
+}
+
+if(!S.room||!S.code){
+$app.innerHTML=viewHome();
+}else if(S.room.status==='lobby'){
+$app.innerHTML=viewLobby();
+}else if(S.room.status==='playing'){
+$app.innerHTML=viewGame();
+}else{
+$app.innerHTML=viewFinished();
+}
+
+if(id){
+const el=document.getElementById(id);
+if(el){
+el.focus();
+try{el.setSelectionRange(pos,pos)}catch(e){}
+}
+}
 }
 
 /* ---------- Eventos ---------- */
 $app.addEventListener('input',e=>{
-  if(e.target.id==='nick'){S.name=e.target.value.trim();lsSet('dc_name',S.name)}
-  if(e.target.id==='guess'){S.draft=e.target.value}
-  if(e.target.id==='imp'){S.importText=e.target.value}
+if(e.target.id==='nick'){
+S.name=e.target.value.trim();
+lsSet('dc_name',S.name);
+}
+if(e.target.id==='guess')S.draft=e.target.value;
+if(e.target.id==='imp')S.importText=e.target.value;
 });
-$app.addEventListener('change',e=>{if(e.target.id==='league'){S.league=e.target.value}});
-$app.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='guess'){e.preventDefault();sendPick()}});
+
+$app.addEventListener('change',e=>{
+if(e.target.id==='league')S.league=e.target.value;
+});
+
+$app.addEventListener('keydown',e=>{
+if(e.key==='Enter'&&e.target.id==='guess'){
+e.preventDefault();
+sendPick();
+}
+});
+
 $app.addEventListener('click',async e=>{
-  const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;if(a==='sound'){toggleSound();return;}
-  if(['slot','send','start','skip','create','join'].includes(a))playFx(a==='send'?'success':a==='start'?'round':'tap');
-  if(a==='create')createRoom();
-  else if(a==='join'){
-    if(!S.name){S.err='Digite seu apelido.';return render()}
-    const c=document.getElementById('joincode').value;await enterRoom(c);render();
-  }
-  else if(a==='start')startGame();
-  else if(a==='slot'){S.sel=b.dataset.slot;S.err='';render()}
-  else if(a==='send')sendPick();
-  else if(a==='skip')skipTeam();
-  else if(a==='copy'){
-    const el=document.getElementById('invite');
-    try{await navigator.clipboard.writeText(el.value);S.info='Link copiado.'}
-    catch(err){S.info='Toque no campo, selecione tudo e copie.';el.focus();el.select()}
-    render();
-  }
-  else if(a==='joininvite'){
-    if(!S.name){S.err='Digite seu apelido.';return render()}
-    await enterRoom(S.invite);if(S.code)S.invite='';render();
-  }
-  else if(a==='leave'){
-    const code=S.code,st=S.room&&S.room.status;
-    leaveSubs();lsSet('dc_room','');S.code=null;S.room=null;S.picks=[];lastAnnouncedRound=null;S.err='';S.sel=null;S.draft='';S.invite='';S.info='';
-    try{location.hash=''}catch(err){}
-    render();
-    if(code&&st&&st!=='finished'){try{await S.db.doc('rooms/'+code).update({left:{[S.uid]:true}})}catch(e){}}
-  }
+const b=e.target.closest('[data-act]');
+if(!b)return;
+
+const a=b.dataset.act;
+
+if(a==='sound'){
+toggleSound();
+return;
+}
+
+if(['slot','send','start','skip','create','join'].includes(a)){
+playFx(a==='send'?'success':a==='start'?'round':'tap');
+}
+
+if(a==='create'){
+createRoom();
+}
+
+else if(a==='join'){
+if(!S.name){
+S.err='Digite seu apelido.';
+return render();
+}
+const c=document.getElementById('joincode').value;
+await enterRoom(c);
+render();
+}
+
+else if(a==='start'){
+startGame();
+}
+
+else if(a==='slot'){
+S.sel=b.dataset.slot;
+S.err='';
+render();
+}
+
+else if(a==='send'){
+sendPick();
+}
+
+else if(a==='skip'){
+skipTeam();
+}
+
+else if(a==='copy'){
+const el=document.getElementById('invite');
+try{
+await navigator.clipboard.writeText(el.value);
+S.info='Link copiado.';
+}catch(err){
+S.info='Toque no campo, selecione tudo e copie.';
+el.focus();
+el.select();
+}
+render();
+}
+
+else if(a==='joininvite'){
+if(!S.name){
+S.err='Digite seu apelido.';
+return render();
+}
+await enterRoom(S.invite);
+if(S.code)S.invite='';
+render();
+}
+
+else if(a==='leave'){
+const code=S.code,st=S.room&&S.room.status;
+
+leaveSubs();
+lsSet('dc_room','');
+
+S.code=null;
+S.room=null;
+S.picks=[];
+lastAnnouncedRound=null;
+S.err='';
+S.sel=null;
+S.draft='';
+S.invite='';
+S.info='';
+
+try{location.hash=''}catch(err){}
+
+render();
+
+if(code&&st&&st!=='finished'){
+try{
+await S.db.doc('rooms/'+code).update({left:{[S.uid]:true}});
+}catch(e){}
+}
+}
 });
+
+/* ---------- Convites por link ---------- */
 window.addEventListener('hashchange',async()=>{
-  const c=hashCode();
-  if(c&&!S.code){S.invite=c;if(S.db&&S.uid&&S.name){await enterRoom(c);if(S.code)S.invite=''}render()}
+const c=hashCode();
+
+if(c&&!S.code){
+S.invite=c;
+
+if(S.db&&S.uid&&S.name){
+await enterRoom(c);
+if(S.code)S.invite='';
+}
+
+render();
+}
 });
+
+/* ---------- Iniciar ---------- */
 init();
 </script>
-</body></html>
+</body>
+</html>
