@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="pt-BR">
 <head>
@@ -273,6 +274,7 @@ league:'europa',busy:false,importText:'',loadTimer:null,advanced:{}
 };
 
 let EURO=null;
+let BRASIL=null;
 let audioCtx=null,lastAnnouncedRound=null;
 
 function soundEnabled(){return lsGet('dc_sound')!=='off'}
@@ -314,6 +316,7 @@ try{return JSON.parse(S.room.datasetJson)}catch(e){}
 // tenham sido criadas antes da correção do indicador `real`.
 if(S.room&&S.room.league==='europa'&&EURO)return EURO;
 if(S.room&&S.room.real==='europa'&&EURO)return EURO;
+if(S.room&&S.room.league==='brasil'&&BRASIL)return BRASIL;
 return DEMO;
 }
 
@@ -496,6 +499,15 @@ break;
 }
 }catch(e){}
 }
+
+// Carrega automaticamente o banco brasileiro ao escolher Brasil.
+try{
+const r=await fetch('brasil.json',{cache:'no-store'});
+if(r.ok){
+const data=await r.json();
+if(data&&data.brasil&&Object.keys(data.brasil).length>=6)BRASIL=data;
+}
+}catch(e){}
 
 try{
 const cfg=window.SUPABASE_CONFIG;
